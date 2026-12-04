@@ -1,0 +1,258 @@
+:root {
+  --ink: #011e22;
+  --ink-soft: #102f33;
+  --yellow: #fcf085;
+  --cream: #f8f5ea;
+  --white: #ffffff;
+  --orange: #c87552;
+  --muted: #607174;
+  --line: #dfe5df;
+}
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { margin: 0; font-family: "Manrope", sans-serif; color: var(--ink); background: var(--white); }
+a { color: inherit; text-decoration: none; }
+button, input, select { font: inherit; }
+.container { width: min(1180px, calc(100% - 48px)); margin-inline: auto; }
+.header { height: 72px; background: #071e21; color: var(--white); position: relative; z-index: 20; }
+.nav { height: 100%; display: flex; align-items: center; gap: 28px; }
+.brand { color: var(--yellow); font-family: "Montserrat", sans-serif; font-weight: 800; font-size: 17px; letter-spacing: 2.5px; }
+.nav-links { margin-left: auto; display: flex; align-items: center; gap: 24px; }
+.nav-links a { font-size: 12px; font-weight: 700; opacity: .95; }
+.nav-links a:hover { color: var(--yellow); }
+.nav-actions { display: flex; align-items: center; gap: 14px; }
+.language-switcher { display: flex; gap: 2px; }
+.lang { border: 0; background: transparent; color: #aebabd; cursor: pointer; font-size: 10px; padding: 6px 4px; }
+.lang.active { color: var(--yellow); }
+.button { display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-height: 46px; padding: 0 20px; border: 0; border-radius: 4px; background: var(--orange); color: var(--white); font-weight: 800; font-size: 13px; cursor: pointer; }
+.button:hover { filter: brightness(.92); }
+.button-small { min-height: 40px; padding-inline: 18px; }
+.button-outline { background: rgba(255,255,255,.11); border: 1px solid rgba(255,255,255,.34); }
+.menu-toggle { display: none; }
+
+.hero { min-height: 560px; position: relative; background: url("https://centralasia-adventures.com/image/new/tours/243.jpg") center 52%/cover no-repeat; color: var(--white); }
+.hero-overlay { position: absolute; inset: 0; background: linear-gradient(90deg, rgba(1,30,34,.92) 0%, rgba(1,30,34,.68) 42%, rgba(1,30,34,.12) 75%), linear-gradient(0deg, rgba(1,30,34,.35), transparent 35%); }
+.hero-content { position: relative; z-index: 1; min-height: 520px; display: flex; flex-direction: column; justify-content: center; align-items: flex-start; padding-bottom: 36px; }
+.eyebrow { margin: 0 0 10px; color: var(--orange); font-size: 11px; letter-spacing: 2.1px; font-weight: 800; }
+.hero .eyebrow { color: var(--yellow); }
+.hero h1 { margin: 0; max-width: 650px; font-family: "Montserrat", sans-serif; font-size: clamp(48px, 6vw, 76px); line-height: .94; letter-spacing: -3px; }
+.hero-text { max-width: 480px; margin: 18px 0 22px; color: rgba(255,255,255,.87); font-size: 16px; }
+.hero-actions { display: flex; gap: 10px; }
+.hero-features { display: flex; gap: 38px; margin-top: 28px; }
+.hero-features div { min-width: 80px; display: flex; flex-direction: column; }
+.hero-features strong { font-size: 13px; }
+.hero-features span { margin-top: 3px; color: rgba(255,255,255,.68); font-size: 9px; }
+
+.booking-wrap { position: relative; z-index: 3; height: 76px; background: var(--white); }
+.booking { height: 76px; display: grid; grid-template-columns: repeat(3, 1fr) 250px; align-items: end; gap: 16px; transform: translateY(-1px); }
+.booking label { display: flex; flex-direction: column; gap: 7px; color: var(--orange); font-size: 10px; font-weight: 800; }
+.booking select, .booking input { width: 100%; height: 46px; border: 1px solid var(--line); border-radius: 3px; background: var(--white); color: #263d40; padding: 0 12px; font-size: 12px; }
+.booking .button { height: 46px; margin-bottom: 0; }
+.booking-result { grid-column: 1 / -1; margin: 0 0 10px; color: #536669; font-size: 11px; }
+.booking-result[hidden] { display: none; }
+.booking-wrap.has-result, .booking.has-result { height: auto; min-height: 76px; }
+.booking.has-result { padding-top: 0; }
+
+.section { padding: 74px 0; }
+.section-heading { display: flex; align-items: end; justify-content: space-between; margin-bottom: 28px; }
+.section-heading h2 { margin: 0; font-family: "Montserrat", sans-serif; font-size: 34px; letter-spacing: -1.4px; }
+.section-heading > a { color: var(--orange); font-size: 11px; font-weight: 800; padding-bottom: 5px; }
+.tour-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+.tour-card { border: 1px solid #e7e5de; border-radius: 7px; overflow: hidden; background: var(--white); }
+.tour-image { height: 188px; background-size: cover; background-position: center; position: relative; }
+.tour-image-one { background-image: url("https://images.myguide-cdn.com/kazakhstan/companies/twin-national-parks-bozjyra-tuzbair-in-2-days-group-tour/large/twin-national-parks-bozjyra-tuzbair-in-2-days-group-tour-4024840.jpg"); }
+.tour-image-two { background-image: url("https://www.advantour.com/img/kazakhstan/tours/mangystau-classic-tour/bozzhyra8.jpg"); }
+.tour-image-three { background-image: url("https://centralasia-adventures.com/image/new/tours/243.jpg"); }
+.badge { position: absolute; top: 10px; left: 10px; background: var(--orange); color: var(--white); border-radius: 3px; padding: 6px 8px; font-size: 8px; font-weight: 800; }
+.tour-card-body { padding: 16px 18px 14px; }
+.tour-card h3 { margin: 0 0 7px; font-size: 15px; }
+.tour-card p { min-height: 38px; margin: 0; color: var(--muted); font-size: 11px; line-height: 1.5; }
+.tour-meta { display: flex; gap: 12px; padding: 12px 0; color: #5e7072; font-size: 9px; border-bottom: 1px solid #eef0ec; }
+.tour-footer { display: flex; align-items: end; justify-content: space-between; padding-top: 12px; }
+.tour-footer small { color: var(--muted); font-size: 9px; }
+.tour-footer strong { margin: 0 3px 0 5px; color: var(--orange); font-size: 20px; }
+.tour-footer a { height: 34px; display: inline-flex; align-items: center; border-radius: 3px; background: var(--orange); color: var(--white); padding: 0 12px; font-size: 9px; font-weight: 800; }
+
+.why { background: var(--cream); padding-top: 58px; }
+.compact { margin-bottom: 32px; }
+.feature-grid { display: grid; grid-template-columns: repeat(6, 1fr); gap: 18px; }
+.feature { text-align: center; }
+.feature-icon { display: block; margin: 0 auto 12px; color: #fff; background: #3d5959; width: 42px; height: 42px; border-radius: 50%; line-height: 42px; font-size: 17px; }
+.feature h3 { margin: 0 0 5px; font-size: 11px; }
+.feature p { margin: 0; color: var(--muted); font-size: 9px; line-height: 1.5; }
+
+.destinations { background: #fff; }
+.destination-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 12px; }
+.destination { height: 210px; border-radius: 4px; background-size: cover; background-position: center; position: relative; display: flex; align-items: end; justify-content: space-between; padding: 14px; overflow: hidden; color: var(--white); }
+.destination::before { content: ""; position: absolute; inset: 0; background: linear-gradient(0deg, rgba(1,30,34,.75), transparent 55%); }
+.destination strong, .destination span { position: relative; z-index: 1; }
+.destination strong { font-size: 12px; }
+.destination span { width: 28px; height: 28px; border: 1px solid rgba(255,255,255,.5); border-radius: 50%; display: grid; place-items: center; }
+.destination-one { background-image: url("https://images.unsplash.com/photo-1500534314209-a25ddb2bd429?auto=format&fit=crop&w=500&q=80"); }
+.destination-two { background-image: url("https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=500&q=80"); }
+.destination-three { background-image: url("https://images.unsplash.com/photo-1493246507139-91e8fad9978e?auto=format&fit=crop&w=500&q=80"); }
+.destination-four { background-image: url("https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=500&q=80"); }
+.destination-five { background-image: url("https://images.unsplash.com/photo-1470770841072-f978cf4d019e?auto=format&fit=crop&w=500&q=80"); }
+
+.category-nav { background: #f8f5ea; border-bottom: 1px solid #e9e5d9; }
+.category-links { display: flex; align-items: center; justify-content: space-between; gap: 20px; min-height: 66px; overflow-x: auto; }
+.category-links a { flex: 0 0 auto; display: flex; align-items: center; gap: 10px; color: #163438; font-size: 12px; font-weight: 800; }
+.category-links a > span:first-child { color: #b77655; font-size: 9px; letter-spacing: .08em; }
+.category-links a > span:last-child { color: inherit; font-size: 12px; letter-spacing: 0; }
+.category-links a:hover { color: #b77655; }
+.collection-heading { margin-top: 64px; }
+.collection-heading > p { max-width: 310px; margin: 0; color: var(--muted); font-size: 12px; line-height: 1.6; }
+.photo-image-one { background-image: url("https://fuji.ch/wp-content/uploads/2025/01/FI_Alessandra_Meniconzi_Kazakhstan_Mangystau_Bozjyra_6080tkok.jpg"); }
+.photo-image-two { background-image: url("https://images.euronews.com/articles/stories/09/41/20/63/1920x1080_cmsv2_d2d0d948-88b5-515f-889a-bdfc80389adc-9412063.jpg"); }
+.activity-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
+.activity-card { min-height: 220px; display: flex; flex-direction: column; justify-content: end; padding: 18px; border-radius: 5px; color: #fff; background-position: center; background-size: cover; position: relative; isolation: isolate; overflow: hidden; }
+.activity-card::before { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(0deg, rgba(1,30,34,.9), rgba(1,30,34,.08) 90%); transition: opacity .2s ease; }
+.activity-card:hover::before { opacity: .78; }
+.activity-card > span { margin-bottom: auto; color: var(--yellow); font-size: 9px; font-weight: 800; letter-spacing: .12em; }
+.activity-card strong { margin-top: 44px; font-size: 16px; }
+.activity-card small { display: flex; justify-content: space-between; gap: 10px; margin-top: 7px; color: rgba(255,255,255,.8); font-size: 10px; }
+.activity-card b { color: var(--yellow); font-size: 17px; }
+.activity-car { background-image: url("https://images.myguide-cdn.com/kazakhstan/companies/twin-national-parks-bozjyra-tuzbair-in-2-days-group-tour/large/twin-national-parks-bozjyra-tuzbair-in-2-days-group-tour-4024840.jpg"); }
+.activity-bike { background-image: url("https://www.advantour.com/img/kazakhstan/tours/mangystau-classic-tour/bozzhyra8.jpg"); }
+.activity-moto { background-image: url("https://images.euronews.com/articles/stories/09/41/20/63/1920x1080_cmsv2_d2d0d948-88b5-515f-889a-bdfc80389adc-9412063.jpg"); }
+.activity-hike { background-image: url("https://fuji.ch/wp-content/uploads/2025/01/FI_Alessandra_Meniconzi_Kazakhstan_Mangystau_Bozjyra_6080tkok.jpg"); }
+
+.steps { min-height: 290px; background: #071e21; color: var(--white); padding: 58px 0; }
+.steps h2 { margin: 0 0 30px; font-family: "Montserrat", sans-serif; font-size: 32px; }
+.step-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px; }
+.step-grid > div { display: grid; grid-template-columns: 40px 1fr; gap: 12px; }
+.step-grid b { color: rgba(255,255,255,.18); font-size: 20px; }
+.step-icon { display: grid; place-items: center; width: 38px; height: 38px; border: 1px solid rgba(255,255,255,.28); border-radius: 50%; margin-bottom: 10px; color: var(--yellow); }
+.step-grid h3 { margin: 0 0 5px; font-size: 11px; }
+.step-grid p { margin: 0; color: rgba(255,255,255,.65); font-size: 9px; line-height: 1.5; }
+
+.reviews-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+.reviews-grid article { min-height: 174px; background: var(--cream); border-radius: 5px; padding: 18px 18px 18px 76px; position: relative; }
+.avatar { position: absolute; left: 18px; top: 18px; width: 44px; height: 44px; border-radius: 50%; background: #d0b49c center/cover; }
+.avatar-one { background-image: url("https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&w=100&q=80"); }
+.avatar-two { background-image: url("https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=100&q=80"); }
+.avatar-three { background-image: url("https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=100&q=80"); }
+.reviews-grid h3 { margin: 0; font-size: 12px; }
+.reviews-grid small { color: var(--muted); font-size: 9px; }
+.stars { color: #d99a3e; font-size: 10px; margin: 5px 0; }
+.reviews-grid p { margin: 0; color: #536669; font-size: 10px; line-height: 1.55; }
+
+.faq-section { background: #fff; padding-top: 58px; }
+.faq-layout { display: grid; grid-template-columns: 1fr 1.35fr; gap: 70px; }
+.faq-layout h2 { margin: 0; font-family: "Montserrat", sans-serif; font-size: 34px; }
+.faq-list details { border-bottom: 1px solid var(--line); }
+.faq-list summary { height: 48px; display: flex; align-items: center; justify-content: space-between; cursor: pointer; list-style: none; font-size: 12px; font-weight: 800; }
+.faq-list summary::-webkit-details-marker { display: none; }
+.faq-list summary::after { content: "+"; color: var(--orange); font-size: 18px; }
+.faq-list details[open] summary::after { content: "−"; }
+.faq-list p { margin: -4px 0 14px; color: var(--muted); font-size: 11px; }
+
+.cta { background: linear-gradient(90deg, rgba(1,30,34,.82), rgba(1,30,34,.26)), url("https://centralasia-adventures.com/image/new/tours/243.jpg") center/cover; color: var(--white); }
+.cta-inner { min-height: 210px; display: flex; align-items: center; justify-content: space-between; }
+.cta h2 { margin: 0 0 8px; font-family: "Montserrat", sans-serif; font-size: 34px; }
+.cta .eyebrow { color: var(--yellow); }
+.cta p:not(.eyebrow) { margin: 0; font-size: 12px; }
+.cta-actions { display: flex; gap: 8px; }
+
+footer { background: #071e21; color: var(--white); padding: 36px 0 30px; }
+.footer-grid { display: grid; grid-template-columns: 2fr 1fr 1fr 1.3fr; gap: 30px; }
+.footer-brand { display: inline-block; margin-bottom: 10px; }
+footer p, footer a { color: rgba(255,255,255,.72); font-size: 10px; }
+footer h3 { margin: 0 0 10px; color: var(--yellow); font-size: 11px; }
+.whatsapp-float { position: fixed; right: 24px; bottom: 24px; z-index: 30; width: 48px; height: 48px; border-radius: 50%; background: #25d366; color: white !important; display: grid; place-items: center; font-size: 22px; box-shadow: 0 8px 24px rgba(0,0,0,.18); }
+
+@media (max-width: 980px) {
+  .nav-links { position: absolute; left: 0; right: 0; top: 72px; display: none; flex-direction: column; align-items: stretch; gap: 0; background: #071e21; padding: 12px 24px 24px; }
+  .nav-links.open { display: flex; }
+  .nav-links a { padding: 12px 0; border-bottom: 1px solid rgba(255,255,255,.08); }
+  .menu-toggle { display: flex; width: 38px; height: 38px; border: 0; background: transparent; margin-left: auto; flex-direction: column; justify-content: center; gap: 5px; }
+  .menu-toggle span { width: 20px; height: 2px; background: white; }
+  .nav-actions .language-switcher { display: none; }
+  .booking { grid-template-columns: repeat(3, 1fr) 210px; }
+  .feature-grid { grid-template-columns: repeat(3, 1fr); }
+  .destination-grid { grid-template-columns: repeat(3, 1fr); }
+  .destination:nth-last-child(-n+2) { display: none; }
+}
+
+@media (max-width: 720px) {
+  .container { width: min(100% - 32px, 1180px); }
+  .header { height: 64px; }
+  .nav-links { top: 64px; }
+  .nav-actions .button { display: none; }
+  .hero, .hero-content { min-height: 560px; }
+  .hero h1 { font-size: clamp(34px, 10vw, 48px); letter-spacing: -1.8px; }
+  .hero-features { flex-wrap: wrap; gap: 18px; }
+  .booking-wrap { height: auto; padding: 16px 0; background: var(--cream); }
+  .booking { height: auto; grid-template-columns: 1fr; transform: none; }
+  .booking-wrap.has-result, .booking.has-result { height: auto; }
+  .booking-result { grid-column: 1; margin: 4px 0 0; }
+  .section { padding: 52px 0; }
+  .section-heading { align-items: start; }
+  .section-heading h2 { font-size: 27px; }
+  .section-heading > a { display: none; }
+  .tour-grid, .reviews-grid { grid-template-columns: 1fr; }
+  .feature-grid { grid-template-columns: repeat(2, 1fr); }
+  .destination-grid { grid-template-columns: repeat(2, 1fr); }
+  .destination:nth-last-child(-n+1) { display: none; }
+  .step-grid { grid-template-columns: repeat(2, 1fr); }
+  .faq-layout { grid-template-columns: 1fr; gap: 24px; }
+  .cta-inner { padding: 36px 0; flex-direction: column; align-items: start; gap: 24px; }
+  .cta h2 { font-size: 28px; }
+  .footer-grid { grid-template-columns: 1fr 1fr; }
+}
+
+@media (max-width: 980px) {
+  .activity-grid { grid-template-columns: repeat(2, 1fr); }
+  .collection-heading { align-items: start; flex-direction: column; gap: 12px; }
+}
+
+@media (max-width: 720px) {
+  .activity-grid { grid-template-columns: 1fr; }
+  .category-links { justify-content: start; gap: 24px; min-height: 58px; }
+  .booking-result { margin: 0; }
+}
+
+/* --- Redmaya-style additions --- */
+.topbar { background: #011518; color: rgba(255,255,255,.78); font-size: 11px; }
+.topbar-inner { min-height: 34px; display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+.topbar-inner div { display: flex; gap: 20px; }
+.topbar a:hover { color: var(--yellow); }
+.brand { display: inline-flex; align-items: center; gap: 10px; }
+.brand-mark { width: 22px; height: 24px; flex: none; }
+.attractions { background: var(--cream); }
+.attr-grid { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 14px; }
+.attr-grid li { min-height: 120px; display: flex; align-items: flex-end; padding: 16px; border-radius: 75px 75px 4px 4px; background: var(--ink); color: var(--yellow); font-weight: 800; font-size: 14px; transition: background .2s, color .2s; }
+.attr-grid li:hover { background: var(--yellow); color: var(--ink); }
+.footer-grid a { display: block; margin-bottom: 6px; }
+.footer-grid a:hover { color: var(--yellow); }
+@media (max-width: 720px) {
+  .topbar-inner > span { display: none; }
+  .topbar-inner div { width: 100%; justify-content: space-between; gap: 8px; }
+  .topbar-inner div a:nth-child(2) { display: none; }
+}
+@media (prefers-reduced-motion: reduce) { .attr-grid li { transition: none; } }
+
+/* --- multi-page --- */
+.nav-links a[aria-current="page"] { color: var(--yellow); }
+.page-hero { background: var(--ink); color: var(--white); padding: 52px 0 44px; }
+.page-hero h1 { margin: 6px 0 10px; font-family: "Montserrat", sans-serif; font-size: clamp(28px, 4vw, 44px); }
+.page-hero p { margin: 0; max-width: 60ch; color: rgba(255,255,255,.78); font-size: 14px; }
+.page-hero .crumbs { font-size: 11px; color: var(--yellow); }
+.page-hero .crumbs a:hover { text-decoration: underline; }
+.attr-info { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 18px; }
+.attr-info article { padding: 20px; border: 1px solid var(--line); border-radius: 4px; }
+.attr-info h3 { margin: 0 0 8px; font-size: 16px; }
+.attr-info p { margin: 0; color: var(--muted); font-size: 13px; line-height: 1.6; }
+.rent-list { list-style: none; margin: 40px 0 0; padding: 0; border-top: 1px solid var(--line); }
+.rent-list li { display: flex; justify-content: space-between; gap: 16px; padding: 14px 0; border-bottom: 1px solid var(--line); font-size: 14px; }
+.rent-list span { color: var(--muted); text-align: right; }
+.contact-layout { display: grid; grid-template-columns: 1.4fr 1fr; gap: 48px; align-items: start; }
+.contact-form { display: grid; gap: 16px; }
+.contact-form label { display: grid; gap: 6px; font-size: 12px; font-weight: 700; }
+.contact-form input, .contact-form textarea { padding: 12px; border: 1px solid var(--line); border-radius: 4px; font: inherit; font-weight: 500; }
+.contact-form input:focus-visible, .contact-form textarea:focus-visible { outline: 2px solid var(--orange); outline-offset: 1px; }
+.contact-form .button { justify-self: start; }
+.contact-info h2 { margin: 0 0 14px; font-size: 20px; }
+.contact-info p { margin: 0 0 8px; font-size: 14px; }
+@media (max-width: 720px) { .contact-layout { grid-template-columns: 1fr; gap: 32px; } .rent-list li { flex-direction: column; gap: 2px; } .rent-list span { text-align: left; } }

@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#011e22" />
+    <meta name="description" content="Аренда внедорожников, вело, мото и пешие маршруты по Мангыстау." />
+    <title>Приключения и аренда — THE ROAD</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Montserrat:wght@700;800&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <div class="topbar">
+      <div class="container topbar-inner">
+        <span data-i18n="topbar_text">Местный туроператор по Казахстану</span>
+        <div><a href="tel:+77000000000">+7 700 000 00 00</a><a href="mailto:hello@theroad.kz">hello@theroad.kz</a><a href="https://wa.me/" target="_blank" rel="noreferrer">WhatsApp</a></div>
+      </div>
+    </div>
+    <header class="header" id="top">
+      <div class="container nav">
+        <a class="brand" href="index.html" aria-label="THE ROAD home">
+          <svg class="brand-mark" viewBox="0 0 28 30" aria-hidden="true"><path d="M4.5 29V13.5a9.5 9.5 0 0 1 19 0V29" fill="none" stroke="currentColor" stroke-width="3.6"/><path d="M14 14.5 20 29H8z" fill="currentColor"/></svg><span>THE ROAD</span>
+        </a>
+        <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="nav-links" aria-label="Open menu">
+          <span></span><span></span><span></span>
+        </button>
+        <nav class="nav-links" id="nav-links" aria-label="Main navigation">
+          <a href="tours.html" data-i18n="nav_tours">Туры</a>
+          <a href="rentals.html" data-i18n="adventures_nav" aria-current="page">Приключения и аренда</a>
+          <a href="attractions.html" data-i18n="nav_attractions">Достопримечательности</a>
+          <a href="about.html" data-i18n="nav_about">О нас</a>
+          <a href="faq.html" data-i18n="nav_faq">Вопросы</a>
+          <a href="contact.html" data-i18n="nav_contact">Контакты</a>
+        </nav>
+        <div class="nav-actions">
+          <div class="language-switcher" aria-label="Language">
+            <button type="button" class="lang active" data-lang="ru">RU</button>
+            <button type="button" class="lang" data-lang="kk">KK</button>
+            <button type="button" class="lang" data-lang="en">EN</button>
+          </div>
+          <a class="button button-small" href="index.html#booking" data-i18n="book_tour">Book a Tour</a>
+        </div>
+      </div>
+    </header>
+
+    <main>
+      <section class="page-hero"><div class="container"><p class="crumbs"><a href="index.html">THE ROAD</a> / Приключения и аренда</p><h1>Приключения и аренда</h1><p>Аренда внедорожников, вело, мото и пешие маршруты по Мангыстау.</p></div></section>
+      <section class="section"><div class="container">
+          <div class="section-heading compact collection-heading" id="adventures">
+            <div><p class="eyebrow">ВЫБЕРИТЕ СВОЙ ТЕМП</p><h2>Приключения и аренда</h2></div>
+            <p>От самостоятельной поездки по плато до активного маршрута с гидом.</p>
+          </div>
+          <div class="activity-grid">
+            <a class="activity-card activity-car" href="#contact"><span>01 / 4×4</span><strong>Аренда внедорожников</strong><small>Самостоятельный маршрут по вашему плану <b>↗</b></small></a>
+            <a class="activity-card activity-bike" href="#contact"><span>02 / BIKE</span><strong>Велотуры по пустыне</strong><small>Гравийные маршруты и поддержка команды <b>↗</b></small></a>
+            <a class="activity-card activity-moto" href="#contact"><span>03 / MOTO</span><strong>Мотоэкспедиции</strong><small>Несколько дней на открытых дорогах Мангыстау <b>↗</b></small></a>
+            <a class="activity-card activity-hike" href="#contact"><span>04 / HIKE</span><strong>Пешие маршруты</strong><small>Плато, каньоны и тихие тропы <b>↗</b></small></a>
+          </div>
+          <ul class="rent-list">
+            <li><strong>Внедорожники 4×4</strong><span>для самостоятельных поездок по плато</span></li>
+            <li><strong>Гравийные велосипеды</strong><span>для вело-маршрутов по пустыне</span></li>
+            <li><strong>Мотоциклы</strong><span>для многодневных мотоэкспедиций</span></li>
+            <li><strong>Дроны</strong><span>для съёмки каньонов и плато</span></li>
+            <li><strong>Кемпинговое снаряжение</strong><span>палатки, спальники, походная кухня</span></li>
+          </ul>
+        </div></section>
+    </main>
+
+    <footer>
+      <div class="container footer-grid">
+        <div><a class="brand footer-brand" href="index.html"><svg class="brand-mark" viewBox="0 0 28 30" aria-hidden="true"><path d="M4.5 29V13.5a9.5 9.5 0 0 1 19 0V29" fill="none" stroke="currentColor" stroke-width="3.6"/><path d="M14 14.5 20 29H8z" fill="currentColor"/></svg><span>THE ROAD</span></a><p data-i18n="footer_text">Local routes. Local stories. Real adventure in Mangystau.</p></div>
+        <div><h3 data-i18n="links_tours">Туры</h3><a href="tours.html" data-i18n="group_tour">Групповые туры</a><a href="tours.html#private" data-i18n="private_tour">Индивидуальные туры</a><a href="tours.html#photo" data-i18n="photo_tours">Фотоэкспедиции</a><a href="rentals.html" data-i18n="adventures_nav">Приключения и аренда</a></div>
+        <div><h3 data-i18n="call_us">Call / WhatsApp</h3><a href="tel:+77000000000">+7 700 000 00 00</a><a href="mailto:hello@theroad.kz">hello@theroad.kz</a></div>
+                <div><h3 data-i18n="location">Location</h3><p>Aktau, Mangystau, Kazakhstan</p></div>
+      </div>
+      <a class="whatsapp-float" href="https://wa.me/" target="_blank" rel="noreferrer" aria-label="WhatsApp">☏</a>
+    </footer>
+    <script src="./script.js"></script>
+  </body>
+</html>

@@ -1,0 +1,352 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#011e22" />
+    <meta name="description" content="Групповые и индивидуальные туры по Мангыстау: Бозжира, Тузбайр, фотоэкспедиции и приключения по Западному Казахстану." />
+    <title>THE ROAD — туры по Мангыстау</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Montserrat:wght@700;800&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <div class="topbar">
+      <div class="container topbar-inner">
+        <span data-i18n="topbar_text">Местный туроператор по Казахстану</span>
+        <div><a href="tel:+77000000000">+7 700 000 00 00</a><a href="mailto:hello@theroad.kz">hello@theroad.kz</a><a href="https://wa.me/" target="_blank" rel="noreferrer">WhatsApp</a></div>
+      </div>
+    </div>
+    <header class="header" id="top">
+      <div class="container nav">
+        <a class="brand" href="index.html" aria-label="THE ROAD home">
+          <svg class="brand-mark" viewBox="0 0 28 30" aria-hidden="true"><path d="M4.5 29V13.5a9.5 9.5 0 0 1 19 0V29" fill="none" stroke="currentColor" stroke-width="3.6"/><path d="M14 14.5 20 29H8z" fill="currentColor"/></svg><span>THE ROAD</span>
+        </a>
+        <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="nav-links" aria-label="Open menu">
+          <span></span><span></span><span></span>
+        </button>
+        <nav class="nav-links" id="nav-links" aria-label="Main navigation">
+          <a href="tours.html" data-i18n="nav_tours">Туры</a>
+          <a href="rentals.html" data-i18n="adventures_nav">Приключения и аренда</a>
+          <a href="attractions.html" data-i18n="nav_attractions">Достопримечательности</a>
+          <a href="about.html" data-i18n="nav_about">О нас</a>
+          <a href="faq.html" data-i18n="nav_faq">Вопросы</a>
+          <a href="contact.html" data-i18n="nav_contact">Контакты</a>
+        </nav>
+        <div class="nav-actions">
+          <div class="language-switcher" aria-label="Language">
+            <button type="button" class="lang active" data-lang="ru">RU</button>
+            <button type="button" class="lang" data-lang="kk">KK</button>
+            <button type="button" class="lang" data-lang="en">EN</button>
+          </div>
+          <a class="button button-small" href="index.html#booking" data-i18n="book_tour">Book a Tour</a>
+        </div>
+      </div>
+    </header>
+
+    <main>
+      <section class="hero">
+        <div class="hero-overlay"></div>
+        <div class="container hero-content">
+          <p class="eyebrow" data-i18n="hero_eyebrow">JEEP TOURS IN WESTERN KAZAKHSTAN</p>
+          <h1 data-i18n="hero_title">Mangystau<br />Jeep Expeditions</h1>
+          <p class="hero-text" data-i18n="hero_text">Otherworldly landscapes. Real adventure. Unforgettable journeys in Western Kazakhstan.</p>
+          <div class="hero-actions">
+            <a class="button" href="#tours" data-i18n="explore_tours">Explore Tours <span>→</span></a>
+            <a class="button button-outline" href="https://wa.me/" target="_blank" rel="noreferrer" data-i18n="chat_whatsapp">Chat on WhatsApp</a>
+          </div>
+          <div class="hero-features">
+            <div><strong>1–5</strong><span data-i18n="tour_duration">days</span></div>
+            <div><strong>1–12</strong><span data-i18n="tour_people">people</span></div>
+            <div><strong data-i18n="support_short">English support</strong><span data-i18n="support_text">English-speaking guide</span></div>
+            <div><strong data-i18n="airport_short">Airport pickup</strong><span data-i18n="airport_text">Available in Aktau</span></div>
+          </div>
+        </div>
+      </section>
+
+      <nav class="category-nav" aria-label="Категории путешествий">
+        <div class="container category-links">
+          <a href="#tours"><span>01</span><span data-i18n="group_tour">Групповые туры</span></a>
+          <a href="#private"><span>02</span><span data-i18n="private_tour">Частные туры</span></a>
+          <a href="#photo"><span>03</span><span data-i18n="photo_tours">Фотоэкспедиции</span></a>
+          <a href="#adventures"><span>04</span><span data-i18n="adventures_nav">Приключения и аренда</span></a>
+          <a href="#destinations"><span>05</span><span data-i18n="nav_destinations">Направления</span></a>
+        </div>
+      </nav>
+
+      <section class="booking-wrap" id="booking">
+        <form class="booking container" id="availability-form">
+          <label>
+            <span data-i18n="tour_type">Tour type</span>
+            <select name="tour">
+              <option value="all" data-i18n="all_tours">All Tours</option>
+              <option value="group" data-i18n="group_tour">Групповой тур</option>
+              <option value="private" data-i18n="private_tour">Индивидуальный тур</option>
+              <option value="photo" data-i18n="photo_tours">Фотоэкспедиция</option>
+            </select>
+          </label>
+          <label>
+            <span data-i18n="dates">Dates</span>
+            <input type="date" name="date" id="tour-date" />
+          </label>
+          <label>
+            <span data-i18n="travelers">Travelers</span>
+            <select name="travelers">
+              <option data-i18n="traveler_1">1 человек</option>
+              <option data-i18n="traveler_2">2 человека</option>
+              <option data-i18n="traveler_34">3–4 человека</option>
+              <option data-i18n="traveler_5">5+ человек</option>
+            </select>
+          </label>
+          <button class="button" type="submit" data-i18n="check_availability">Смотреть маршруты <span>→</span></button>
+          <p class="booking-result" id="booking-result" aria-live="polite"></p>
+        </form>
+      </section>
+
+      <section class="section" id="tours">
+        <div class="container">
+          <div class="section-heading">
+            <div>
+              <p class="eyebrow" data-i18n="featured">FEATURED TOURS</p>
+              <h2 data-i18n="popular_tours">Our Most Popular Jeep Tours</h2>
+            </div>
+            <a href="#tours-grid" data-i18n="view_tours">View all tours →</a>
+          </div>
+          <div class="tour-grid" id="tours-grid">
+            <article class="tour-card" data-tour="group">
+              <div class="tour-image tour-image-one"><span class="badge" data-i18n="bestseller">BESTSELLER</span></div>
+              <div class="tour-card-body">
+                <h3 data-i18n="tour1_title">Unforgettable 3 Days in Mangystau</h3>
+                <p data-i18n="tour1_desc">Bozhira, viewpoints, Ustyurt, local culture and 2 nights camping.</p>
+                <div class="tour-meta"><span>◷ 3 days</span><span>♟ Small group</span><span>◉ English guide</span></div>
+                <div class="tour-footer"><div><small data-i18n="from">From</small><strong>$549</strong><small data-i18n="person">/ person</small></div><a href="index.html#booking" data-i18n="view_tour">View Tour →</a></div>
+              </div>
+            </article>
+            <article class="tour-card" data-tour="group">
+              <div class="tour-image tour-image-two"></div>
+              <div class="tour-card-body">
+                <h3 data-i18n="tour2_title">10 Highlights of Mangystau — 4 Days</h3>
+                <p data-i18n="tour2_desc">Bozhira, Torysh, Sherkala and 10 key sights in a 4-day route.</p>
+                <div class="tour-meta"><span>◷ 4 days</span><span>♟ Small group</span><span>◉ English guide</span></div>
+                <div class="tour-footer"><div><small data-i18n="from">From</small><strong>$778</strong><small data-i18n="person">/ person</small></div><a href="index.html#booking" data-i18n="view_tour">View Tour →</a></div>
+              </div>
+            </article>
+            <article class="tour-card" data-tour="group">
+              <div class="tour-image tour-image-three"></div>
+              <div class="tour-card-body">
+                <h3 data-i18n="tour3_title">Across the Dry Tethys Ocean — 5 Days</h3>
+                <p data-i18n="tour3_desc">Five days across Mangystau’s canyons, plateaus and historic places.</p>
+                <div class="tour-meta"><span>◷ 5 days</span><span>♟ Small group</span><span>◉ English guide</span></div>
+                <div class="tour-footer"><div><small data-i18n="from">From</small><strong>$969</strong><small data-i18n="person">/ person</small></div><a href="index.html#booking" data-i18n="view_tour">View Tour →</a></div>
+              </div>
+            </article>
+            <article class="tour-card" data-tour="group">
+              <div class="tour-image destination-one"></div>
+              <div class="tour-card-body">
+                <h3>Explore All Mangystau — 6 Days</h3>
+                <p>Six-day expedition with three meals daily, camping and entrance fees included.</p>
+                <div class="tour-meta"><span>◷ 6 days</span><span>♟ Small group</span><span>◉ English guide</span></div>
+                <div class="tour-footer"><div><small>From</small><strong>$1,160</strong><small>/ person</small></div><a href="index.html#booking">View Tour →</a></div>
+              </div>
+            </article>
+            <article class="tour-card" data-tour="group">
+              <div class="tour-image destination-two"></div>
+              <div class="tour-card-body">
+                <h3>Discover Mangystau — 7 Days</h3>
+                <p>Deep exploration of western Kazakhstan, nature reserves and remote campsites.</p>
+                <div class="tour-meta"><span>◷ 7 days</span><span>♟ Small group</span><span>◉ English guide</span></div>
+                <div class="tour-footer"><div><small>From</small><strong>$1,351</strong><small>/ person</small></div><a href="index.html#booking">View Tour →</a></div>
+              </div>
+            </article>
+            <article class="tour-card" data-tour="group">
+              <div class="tour-image destination-three"></div>
+              <div class="tour-card-body">
+                <h3>8-Day Mystical Karagiye Expedition</h3>
+                <p>Full week plus one through Mangystau’s deserts, cliffs, valleys and sacred places.</p>
+                <div class="tour-meta"><span>◷ 8 days</span><span>♟ Small group</span><span>◉ English guide</span></div>
+                <div class="tour-footer"><div><small>From</small><strong>$1,596</strong><small>/ person</small></div><a href="index.html#booking">View Tour →</a></div>
+              </div>
+            </article>
+          </div>
+          <div class="section-heading compact" id="private" style="margin-top:64px">
+            <div>
+              <p class="eyebrow">PRIVATE TOURS</p>
+              <h2>Индивидуальные маршруты по Мангыстау</h2>
+            </div>
+          </div>
+          <div class="tour-grid" id="private-grid">
+            <article class="tour-card" data-tour="private">
+              <div class="tour-image destination-one"></div>
+              <div class="tour-card-body">
+                <h3>Однодневная поездка в Бозжыра</h3>
+                <p>Ландшафты Бозжира с индивидуальной организацией и гибким маршрутом.</p>
+                <div class="tour-meta"><span>◷ 1 день</span><span>♟ 1–12 people</span><span>◉ Individual</span></div>
+                <div class="tour-footer"><div><small>From</small><strong>$85</strong><small>/ person</small></div><a href="index.html#booking">Запрос →</a></div>
+              </div>
+            </article>
+            <article class="tour-card" data-tour="private">
+              <div class="tour-image destination-two"></div>
+              <div class="tour-card-body">
+                <h3>Два национальных парка за 2 дня</h3>
+                <p>Бозжира и Тузбайр: индивидуальный маршрут с ночёвкой под звёздами.</p>
+                <div class="tour-meta"><span>◷ 2 days</span><span>♟ Private</span><span>◇ Flexible dates</span></div>
+                <div class="tour-footer"><div><small>From</small><strong>$185</strong><small>/ person</small></div><a href="index.html#booking">Запрос →</a></div>
+              </div>
+            </article>
+            <article class="tour-card" data-tour="private">
+              <div class="tour-image destination-three"></div>
+              <div class="tour-card-body">
+                <h3>Незабываемые 3 дня в Мангыстау</h3>
+                <p>Индивидуальная 3-дневная экспедиция через главные природные достопримечательности.</p>
+                <div class="tour-meta"><span>◷ 3 days</span><span>♟ Private</span><span>◇ Flexible dates</span></div>
+                <div class="tour-footer"><div><small>From</small><strong>$231</strong><small>/ person</small></div><a href="index.html#booking">Запрос →</a></div>
+              </div>
+            </article>
+            <article class="tour-card" data-tour="private">
+              <div class="tour-image tour-image-three"></div>
+              <div class="tour-card-body">
+                <h3>Мистическая экспедиция — 8 дней</h3>
+                <p>Семь ночей: удалённые каньоны, каналы древнего океана и пустынные лагеря.</p>
+                <div class="tour-meta"><span>◷ 8 days</span><span>♟ Private</span><span>◇ Flexible dates</span></div>
+                <div class="tour-footer"><div><small>Price</small><strong>On request</strong></div><a href="index.html#booking">Запрос →</a></div>
+              </div>
+            </article>
+            <article class="tour-card" data-tour="private">
+              <div class="tour-image tour-image-two"></div>
+              <div class="tour-card-body">
+                <h3>Фотоэкспедиция — 10 дней</h3>
+                <p>Маршрут для фотографов с временем для рассветов, закатов и ночной съёмки.</p>
+                <div class="tour-meta"><span>◷ 10 days</span><span>♟ Photographer</span><span>◇ 8 nights</span></div>
+                <div class="tour-footer"><div><small>From</small><strong>$2,262</strong><small>/ person</small></div><a href="index.html#booking">Запрос →</a></div>
+              </div>
+            </article>
+            <article class="tour-card" data-tour="private">
+              <div class="tour-image tour-image-one"></div>
+              <div class="tour-card-body">
+                <h3>Пленительная Мангыстау — 14 дней</h3>
+                <p>Самый полный фотомаршрут: 13 ночей, рассветы и закаты у ключевых локаций.</p>
+                <div class="tour-meta"><span>◷ 14 days</span><span>♟ Photographer</span><span>◇ 13 nights</span></div>
+                <div class="tour-footer"><div><small>From</small><strong>$2,333</strong><small>/ person</small></div><a href="index.html#booking">Запрос →</a></div>
+              </div>
+            </article>
+          </div>
+          <div class="section-heading compact collection-heading" id="photo">
+            <div><p class="eyebrow">ФОТОТУРЫ ПО МАНГЫСТАУ</p><h2>Поймайте свет пустыни</h2></div>
+            <p>Маршруты с запасом времени на рассветы, закаты и ночное небо.</p>
+          </div>
+          <div class="tour-grid">
+            <article class="tour-card">
+              <div class="tour-image photo-image-one"></div>
+              <div class="tour-card-body"><h3>Фотопутешествие по Мангыстау — 8 дней</h3><p>Бозжира, Тузбайр и долины плато в лучшие часы для съёмки.</p><div class="tour-meta"><span>◷ 8 дней</span><span>Рассветы и закаты</span></div><div class="tour-footer"><div><small>Маршрут</small><strong>для фото</strong></div><a href="#contact">Запросить →</a></div></div>
+            </article>
+            <article class="tour-card">
+              <div class="tour-image photo-image-two"></div>
+              <div class="tour-card-body"><h3>Большая фотоэкспедиция — 14 дней</h3><p>Неспешный маршрут для тех, кто хочет увидеть и снять больше.</p><div class="tour-meta"><span>◷ 14 дней</span><span>Малая группа</span></div><div class="tour-footer"><div><small>Даты</small><strong>гибкие</strong></div><a href="#contact">Запросить →</a></div></div>
+            </article>
+          </div>
+          <div class="section-heading compact collection-heading" id="adventures">
+            <div><p class="eyebrow">ВЫБЕРИТЕ СВОЙ ТЕМП</p><h2>Приключения и аренда</h2></div>
+            <p>От самостоятельной поездки по плато до активного маршрута с гидом.</p>
+          </div>
+          <div class="activity-grid">
+            <a class="activity-card activity-car" href="#contact"><span>01 / 4×4</span><strong>Аренда внедорожников</strong><small>Самостоятельный маршрут по вашему плану <b>↗</b></small></a>
+            <a class="activity-card activity-bike" href="#contact"><span>02 / BIKE</span><strong>Велотуры по пустыне</strong><small>Гравийные маршруты и поддержка команды <b>↗</b></small></a>
+            <a class="activity-card activity-moto" href="#contact"><span>03 / MOTO</span><strong>Мотоэкспедиции</strong><small>Несколько дней на открытых дорогах Мангыстау <b>↗</b></small></a>
+            <a class="activity-card activity-hike" href="#contact"><span>04 / HIKE</span><strong>Пешие маршруты</strong><small>Плато, каньоны и тихие тропы <b>↗</b></small></a>
+          </div>
+        </div>
+      </section>
+
+      <section class="section why" id="about">
+        <div class="container">
+          <div class="section-heading compact">
+            <div><p class="eyebrow" data-i18n="why">WHY TRAVEL WITH THE ROAD</p><h2 data-i18n="why_title">More Than a Tour. A Deeper Adventure.</h2></div>
+          </div>
+          <div class="feature-grid">
+            <div class="feature"><span class="feature-icon">▰</span><h3 data-i18n="feat1_title">Local expert drivers</h3><p data-i18n="feat1_text">Years of experience in Mangystau.</p></div>
+            <div class="feature"><span class="feature-icon">●</span><h3 data-i18n="feat2_title">English-speaking support</h3><p data-i18n="feat2_text">Clear communication, from start to finish.</p></div>
+            <div class="feature"><span class="feature-icon">♟</span><h3 data-i18n="feat3_title">Small groups</h3><p data-i18n="feat3_text">A more personal and flexible experience.</p></div>
+            <div class="feature"><span class="feature-icon">◎</span><h3 data-i18n="feat4_title">Flexible private tours</h3><p data-i18n="feat4_text">Custom itineraries for your interests.</p></div>
+            <div class="feature"><span class="feature-icon">▧</span><h3 data-i18n="feat5_title">Photo-ready routes</h3><p data-i18n="feat5_text">Otherworldly landscapes at every turn.</p></div>
+            <div class="feature"><span class="feature-icon">✓</span><h3 data-i18n="feat6_title">Safe & reliable</h3><p data-i18n="feat6_text">Maintained vehicles and careful planning.</p></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section attractions" id="attractions">
+        <div class="container">
+          <div class="section-heading"><div><p class="eyebrow" data-i18n="attr_eyebrow">ПРИРОДНЫЕ ДОСТОПРИМЕЧАТЕЛЬНОСТИ</p><h2 data-i18n="attr_title">Места, которые мы вам покажем</h2></div></div>
+          <ul class="attr-grid"><li><span>Bozzhyra</span></li><li><span>Tuzbair</span></li><li><span>Sherkala</span></li><li><span>Torysh</span></li><li><span>Bokty</span></li><li><span>Tiramisu</span></li><li><span>Karynzharyk</span></li><li><span>Airakty</span></li><li><span>Shakpak-ata</span></li><li><span>Karaman-ata</span></li><li><span>Kokala</span></li><li><span>Ybyk</span></li><li><span>Zhygylgan</span></li></ul>
+        </div>
+      </section>
+
+      <section class="section destinations" id="destinations">
+        <div class="container">
+          <div class="section-heading"><div><p class="eyebrow" data-i18n="destinations">DESTINATIONS</p><h2 data-i18n="dest_title">Extraordinary Places on Earth</h2></div><a href="#destinations-grid" data-i18n="explore_dest">Explore all destinations →</a></div>
+          <div class="destination-grid" id="destinations-grid">
+            <a class="destination destination-one" href="index.html#booking"><strong>Bozhira</strong><span>→</span></a>
+            <a class="destination destination-two" href="index.html#booking"><strong>Torysh Valley</strong><span>→</span></a>
+            <a class="destination destination-three" href="index.html#booking"><strong>Shakpak Ata</strong><span>→</span></a>
+            <a class="destination destination-four" href="index.html#booking"><strong>Kyzylkup</strong><span>→</span></a>
+            <a class="destination destination-five" href="index.html#booking"><strong>Caspian Coast</strong><span>→</span></a>
+          </div>
+        </div>
+      </section>
+
+      <section class="steps" id="how-it-works">
+        <div class="container">
+          <p class="eyebrow" data-i18n="how">HOW IT WORKS</p>
+          <h2 data-i18n="steps_title">Your Adventure in 4 Simple Steps</h2>
+          <div class="step-grid">
+            <div><b>01</b><div><span class="step-icon">♟</span><h3 data-i18n="step1_title">Choose your tour</h3><p data-i18n="step1_text">Browse tours or contact us for a custom trip.</p></div></div>
+            <div><b>02</b><div><span class="step-icon">☰</span><h3 data-i18n="step2_title">Send inquiry</h3><p data-i18n="step2_text">Check dates and tell us your group size.</p></div></div>
+            <div><b>03</b><div><span class="step-icon">▣</span><h3 data-i18n="step3_title">Confirm booking</h3><p data-i18n="step3_text">We confirm details and arrange payment.</p></div></div>
+            <div><b>04</b><div><span class="step-icon">▲</span><h3 data-i18n="step4_title">Start the adventure</h3><p data-i18n="step4_text">Meet your guide and explore Mangystau.</p></div></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section reviews" id="reviews">
+        <div class="container">
+          <div class="section-heading"><div><p class="eyebrow" data-i18n="travelers_love">TRAVELERS LOVE THE ROAD</p><h2 data-i18n="reviews_title">Real Stories from Our Guests</h2></div><a href="#reviews-grid" data-i18n="view_reviews">View all reviews →</a></div>
+          <div class="reviews-grid" id="reviews-grid">
+            <article><div class="avatar avatar-one"></div><h3>Sarah M.</h3><small>United Kingdom</small><div class="stars">★★★★★</div><p>“An incredible experience! The landscapes are like another planet. The guide was amazing, everything went perfectly organized.”</p></article>
+            <article><div class="avatar avatar-two"></div><h3>Lucas R.</h3><small>Italy</small><div class="stars">★★★★★</div><p>“The 3-day tour to Bozhira was the highlight of our trip to Kazakhstan. Stunning views, comfortable camps and a fantastic guide.”</p></article>
+            <article><div class="avatar avatar-three"></div><h3>Emma T.</h3><small>Australia</small><div class="stars">★★★★★</div><p>“Professional, friendly and authentic. We felt safe and well taken care of. Highly recommend The Road!”</p></article>
+          </div>
+        </div>
+      </section>
+
+      <section class="section faq-section" id="faq">
+        <div class="container faq-layout">
+          <div><p class="eyebrow" data-i18n="faq">FREQUENTLY ASKED QUESTIONS</p><h2 data-i18n="faq_title">Quick Answers</h2></div>
+          <div class="faq-list">
+            <details open><summary data-i18n="faq1_q">When is the best time to visit Mangystau?</summary><p data-i18n="faq1_a">The best season is from April to October, with spring and autumn offering mild weather.</p></details>
+            <details><summary data-i18n="faq2_q">What is included in the tour package?</summary><p data-i18n="faq2_a">Depending on the tour: transport, guide, accommodation, meals and entrance fees are included.</p></details>
+            <details><summary data-i18n="faq3_q">Do I need special equipment?</summary><p data-i18n="faq3_a">Comfortable shoes, sun protection and a small backpack are enough for most tours.</p></details>
+            <details><summary data-i18n="faq4_q">Can you arrange private tours?</summary><p data-i18n="faq4_a">Yes. Tell us your dates, group size and interests, and we will prepare a custom itinerary.</p></details>
+          </div>
+        </div>
+      </section>
+
+      <section class="cta" id="contact">
+        <div class="container cta-inner">
+          <div><p class="eyebrow" data-i18n="ready">READY FOR YOUR OWN STORY?</p><h2 data-i18n="cta_title">Let’s Plan Your Mangystau Adventure</h2><p data-i18n="cta_text">Contact us on WhatsApp or send us an email — we’ll help you choose the perfect tour.</p></div>
+          <div class="cta-actions"><a class="button" href="https://wa.me/" target="_blank" rel="noreferrer">☏ <span data-i18n="chat_whatsapp">Chat on WhatsApp</span></a><a class="button button-outline" href="mailto:hello@theroad.kz">✉ <span data-i18n="send_email">Send us an Email</span></a></div>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <div class="container footer-grid">
+        <div><a class="brand footer-brand" href="index.html"><svg class="brand-mark" viewBox="0 0 28 30" aria-hidden="true"><path d="M4.5 29V13.5a9.5 9.5 0 0 1 19 0V29" fill="none" stroke="currentColor" stroke-width="3.6"/><path d="M14 14.5 20 29H8z" fill="currentColor"/></svg><span>THE ROAD</span></a><p data-i18n="footer_text">Local routes. Local stories. Real adventure in Mangystau.</p></div>
+        <div><h3 data-i18n="links_tours">Туры</h3><a href="#tours" data-i18n="group_tour">Групповые туры</a><a href="#private" data-i18n="private_tour">Индивидуальные туры</a><a href="#photo" data-i18n="photo_tours">Фотоэкспедиции</a><a href="#adventures" data-i18n="adventures_nav">Приключения и аренда</a></div>
+        <div><h3 data-i18n="call_us">Call / WhatsApp</h3><a href="tel:+77000000000">+7 700 000 00 00</a><a href="mailto:hello@theroad.kz">hello@theroad.kz</a></div>
+                <div><h3 data-i18n="location">Location</h3><p>Aktau, Mangystau, Kazakhstan</p></div>
+      </div>
+      <a class="whatsapp-float" href="https://wa.me/" target="_blank" rel="noreferrer" aria-label="WhatsApp">☏</a>
+    </footer>
+    <script src="./script.js"></script>
+  </body>
+</html>
