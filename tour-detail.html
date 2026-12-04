@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#011e22" />
+    <title>Тур по Мангыстау — THE ROAD</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Montserrat:wght@700;800&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <div class="topbar">
+      <div class="container topbar-inner">
+        <span data-i18n="topbar_text">Местный туроператор по Казахстану</span>
+        <div><a href="tel:+77000000000">+7 700 000 00 00</a><a href="mailto:hello@theroad.kz">hello@theroad.kz</a><a href="https://wa.me/" target="_blank" rel="noreferrer">WhatsApp</a></div>
+      </div>
+    </div>
+    <header class="header" id="top">
+      <div class="container nav">
+        <a class="brand" href="index.html" aria-label="THE ROAD home">
+          <svg class="brand-mark" viewBox="0 0 28 30" aria-hidden="true"><path d="M4.5 29V13.5a9.5 9.5 0 0 1 19 0V29" fill="none" stroke="currentColor" stroke-width="3.6"/><path d="M14 14.5 20 29H8z" fill="currentColor"/></svg><span>THE ROAD</span>
+        </a>
+        <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="nav-links" aria-label="Open menu"><span></span><span></span><span></span></button>
+        <nav class="nav-links" id="nav-links" aria-label="Main navigation">
+          <a href="tours.html" aria-current="page">Туры</a>
+          <a href="rentals.html">Приключения и аренда</a>
+          <a href="attractions.html">Достопримечательности</a>
+          <a href="about.html">О нас</a>
+          <a href="faq.html">Вопросы</a>
+          <a href="contact.html">Контакты</a>
+        </nav>
+        <div class="nav-actions">
+          <div class="language-switcher" aria-label="Language">
+            <button type="button" class="lang active" data-lang="ru">RU</button>
+            <button type="button" class="lang" data-lang="kk">KK</button>
+            <button type="button" class="lang" data-lang="en">EN</button>
+          </div>
+          <a class="button button-small" href="contact.html">Забронировать</a>
+        </div>
+      </div>
+    </header>
+
+    <main>
+      <section class="detail-hero" id="detail-hero">
+        <div class="container detail-hero-inner">
+          <p class="crumbs"><a href="index.html">THE ROAD</a> / <a href="tours.html">Туры</a> / <span id="detail-breadcrumb">Маршрут</span></p>
+          <h1 id="detail-title">Маршрут по Мангыстау</h1>
+          <p class="detail-summary"><span id="detail-days">3 дня</span><span id="detail-format">Небольшая группа</span><span>Англоговорящий гид</span></p>
+        </div>
+      </section>
+      <section class="section">
+        <div class="container detail-layout">
+          <article>
+            <p class="eyebrow">ПОДРОБНАЯ ПРОГРАММА</p>
+            <h2 id="detail-subtitle">Описание маршрута</h2>
+            <p id="detail-description"></p>
+            <h3>Маршрут по дням</h3>
+            <ol class="itinerary" id="detail-itinerary"></ol>
+          </article>
+          <aside class="detail-booking">
+            <p class="eyebrow">ЦЕНА ЗА ЧЕЛОВЕКА</p>
+            <div class="detail-price"><strong id="detail-price">$549</strong><span id="detail-price-note">за человека</span></div>
+            <ul class="includes">
+              <li>Трансфер из/в аэропорт Актау</li>
+              <li>Внедорожный транспорт и топливо</li>
+              <li>Питание по программе</li>
+              <li>Размещение и входные билеты</li>
+              <li>Услуги опытного гида</li>
+            </ul>
+            <a class="button" href="contact.html">Запросить тур →</a>
+          </aside>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <div class="container footer-grid">
+        <div><a class="brand footer-brand" href="index.html"><svg class="brand-mark" viewBox="0 0 28 30" aria-hidden="true"><path d="M4.5 29V13.5a9.5 9.5 0 0 1 19 0V29" fill="none" stroke="currentColor" stroke-width="3.6"/><path d="M14 14.5 20 29H8z" fill="currentColor"/></svg><span>THE ROAD</span></a><p>Местные маршруты. Местные истории. Настоящее приключение в Мангыстау.</p></div>
+        <div><h3>Туры</h3><a href="tours.html">Групповые туры</a><a href="tours.html#private">Индивидуальные туры</a><a href="tours.html#photo">Фотоэкспедиции</a></div>
+        <div><h3>Телефон / WhatsApp</h3><a href="tel:+77000000000">+7 700 000 00 00</a><a href="mailto:hello@theroad.kz">hello@theroad.kz</a></div>
+        <div><h3>Локация</h3><p>Актау, Мангыстау, Казахстан</p></div>
+      </div>
+      <a class="whatsapp-float" href="https://wa.me/" target="_blank" rel="noreferrer" aria-label="WhatsApp">☏</a>
+    </footer>
+    <script src="./script.js"></script>
+  </body>
+</html>

@@ -107,3 +107,41 @@ if (dateInput) dateInput.min = [today.getFullYear(), String(today.getMonth() + 1
 let savedLanguage = "ru";
 try { savedLanguage = localStorage.getItem("the-road-language") || "ru"; } catch {}
 setLanguage(savedLanguage);
+
+const tourDetails = {
+  "3days": { title:"Незабываемые 3 дня в Мангыстау", days:"3 дня", format:"Небольшая группа", price:"$549", image:"https://images.myguide-cdn.com/kazakhstan/companies/twin-national-parks-bozjyra-tuzbair-in-2-days-group-tour/large/twin-national-parks-bozjyra-tuzbair-in-2-days-group-tour-4024840.jpg", subtitle:"Бозжыра, Устюрт и триумф пустыни", description:"Комфортный маршрут для тех, кто хочет увидеть главные виды Западного Казахстана за три дня. Мы выезжаем из Актау, посещаем Бозжиру, Тузбайр, плато Устюрт и живые точки дикой природы.", itinerary:[["День 1","Актау — Бозжира — смотровые точки — ночёвка у плато."],["День 2","Восход на плато — Тузбайр — лагерь под звёздным небом."],["День 3","Утренний обзор — местные достопримечательности — возвращение в Актау."]] },
+  "4days": { title:"10 достопримечательностей Мангистау — 4 дня", days:"4 дня", format:"Небольшая группа", price:"$778", image:"https://www.advantour.com/img/kazakhstan/tours/mangystau-classic-tour/bozzhyra8.jpg", subtitle:"Самые яркие точки региона", description:"Маршрут объединяет Бозжиру, Торыщ, Шеркалу и ключевые природные локации. Тёмное небо, песчаные дюны и многовековая история будут сопровождать вас в течение всей поездки.", itinerary:[["День 1","Актау — Кызылкуп — лагерь."],["День 2","Бозжира и плато Устюрт."],["День 3","Торыш — долина шаров — Шеркала."],["День 4","Бокты — погода пустыни — Актау."]] },
+  "5days": { title:"Через высохший океан Тетис — 5 дней", days:"5 дней", format:"Небольшая группа", price:"$969", image:"https://centralasia-adventures.com/image/new/tours/243.jpg", subtitle:"Древние моря и каньоны Мангыстау", description:"Пять неспешных дней среди каньонов, моря сухих солончаков и скалистых плато. Маршрут включает Бозжиру, Тузбайр, Торыщ и другие знаковые места.", itinerary:[["День 1","Актау — Тузбайр."],["День 2","Бозжира и Устюрт."],["День 3","Карынжарык и каньоны."],["День 4","Торыш — Шеркала."],["День 5","Бокты — Триумф пустыни — Актау."]] },
+  "7days": { title:"Откройте весь Мангыстау — 7 дней", days:"7 дней", format:"Небольшая группа", price:"$1 351", image:"https://images.unsplash.com/photo-1500534314209-a25ddb2bd429?auto=format&fit=crop&w=1600&q=85", subtitle:"Самая широкая экспедиция по региону", description:"Полная версия поездки по Мангыстау для тех, кто хочет увидеть удалённые плато, древние моря, пещеры и берега Каспия.", itinerary:[["День 1","Встреча в Актау и выезд на север."],["День 2","Бозжира и Сауэрд-Кап."],["День 3","Устюрт и Карынжарык."],["День 4","Тузбайр и каньоны."],["День 5","Торыш и Шеркала."],["День 6","Бокты и дикий побережье."],["День 7","Возвращение в Актау."]] },
+  "8days": { title:"Мистическая экспедиция Карынжарык — 8 дней", days:"8 дней", format:"Небольшая группа", price:"$1 596", image:"https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=1600&q=85", subtitle:"Глубокое путешествие по плато", description:"Долгий маршрут через самые необычные ландшафты Мангыстау с двумя активными днями у Карынжарыка, Бозжиры и Тузбайра.", itinerary:[["День 1","Актау — вводный маршрут."],["День 2","Бозжира и плато."],["День 3","Тузбайр и соляные гряды."],["День 4","Карынжарык."],["День 5","Торыш и долина шаров."],["День 6","Шеркала и Бокты."],["День 7","Каспийское побережье."],["День 8","Возвращение в Актау."]] },
+  "10days-photo": { title:"10-дневное расширенное приключение: Горизонты Мангыстау", days:"10 дней", format:"Индивидуальный фототур", price:"по запросу", image:"https://fuji.ch/wp-content/uploads/2025/01/FI_Alessandra_Meniconzi_Kazakhstan_Mangystau_Bozjyra_6080tkok.jpg", subtitle:"Путешествие для рассветов и закатов", description:"Размеренный маршрут для фотографов и ценителей природы. Мы выделяем больше времени на главные локации и ночную съёмку под Млечным Путём.", itinerary:[["День 1–2","Актау, побережье и база у Бозжиры."],["День 3–4","Рассветы и закаты на Устюртском плато."],["День 5–6","Тузбайр и карстовые долины."],["День 7–8","Торыш, Шеркала и Бокты."],["День 9–10","Карынжарык, Триумф пустыни и Актау."]] }
+};
+
+document.querySelectorAll(".tour-card").forEach((card) => {
+  const title = card.querySelector("h3")?.textContent.trim();
+  const link = card.querySelector(".tour-footer a");
+  if (!title || !link) return;
+  let id = "";
+  if (title.includes("Незабываемые 3") || title.includes("Unforgettable 3")) id = "3days";
+  else if (title.includes("10 достопримечательностей") || title.includes("10 Highlights")) id = "4days";
+  else if (title.includes("высохший океан") || title.includes("Dry Tethys")) id = "5days";
+  else if (title.includes("Откройте весь") || title.includes("Discover Mangystau") || title.includes("Explore All")) id = "7days";
+  else if (title.includes("Мистическая экспедиция") || title.includes("Mystical")) id = "8days";
+  else if (title.includes("Фотоэкспедиция — 10")) id = "10days-photo";
+  if (id) link.href = `tour-detail.html?id=${id}`;
+});
+
+const detailId = new URLSearchParams(window.location.search).get("id");
+if (detailId && tourDetails[detailId]) {
+  const tour = tourDetails[detailId];
+  document.title = `${tour.title} — THE ROAD`;
+  document.querySelector("#detail-hero").style.backgroundImage = `url("${tour.image}")`;
+  document.querySelector("#detail-title").textContent = tour.title;
+  document.querySelector("#detail-breadcrumb").textContent = tour.title;
+  document.querySelector("#detail-days").textContent = tour.days;
+  document.querySelector("#detail-format").textContent = tour.format;
+  document.querySelector("#detail-subtitle").textContent = tour.subtitle;
+  document.querySelector("#detail-description").textContent = tour.description;
+  document.querySelector("#detail-price").textContent = tour.price;
+  document.querySelector("#detail-itinerary").innerHTML = tour.itinerary.map(([day, text]) => `<li><strong>${day}</strong><span>${text}</span></li>`).join("");
+}
