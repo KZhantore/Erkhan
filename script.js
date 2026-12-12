@@ -18,13 +18,13 @@ const translations = {
   kk: {
     topbar_text:"Қазақстандағы жергілікті туроператор", nav_attractions:"Көрікті жерлер", attr_eyebrow:"ТАБИҒИ КӨРІКТІ ЖЕРЛЕР", attr_title:"Біз сізге көрсететін орындар", links_tours:"Турлар",
     nav_tours:"Турлар", nav_destinations:"Бағыттар", nav_private:"Жеке турлар", nav_about:"Біз туралы", nav_reviews:"Пікірлер", nav_faq:"Сұрақтар", nav_contact:"Байланыс", book_tour:"Брондау", menu_open:"Мәзірді ашу", menu_close:"Мәзірді жабу", group_tour:"Топтық турлар", photo_tours:"Фотоэкспедициялар", adventures_nav:"Шытырман сапар және жалға алу", traveler_1:"1 адам", traveler_2:"2 адам", traveler_34:"3–4 адам", traveler_5:"5+ адам",
-    hero_eyebrow:"БАТЫС ҚАЗАҚСТАНДАҒЫ Джип-ТУРЛАР", hero_title:"Маңғыстау<br />джип-саяхаттары", hero_text:"Ғажайып ландшафттар. Нақты шытырман оқиға. Батыс Қазақстанның есте қаларлық маршруттары.",
-    explore_tours:"Турларды қарау", chat_whatsapp:"WhatsApp-жазу", tour_duration:"күн", tour_people:"адам", support_short:"Ағылшынша қолдау", support_text:"Ағылшын тілін білетін гид", airport_short:"Әуежайдан көлік", airport_text:"Ақтауда қолжетімді",
+    hero_eyebrow:"БАТЫС ҚАЗАҚСТАНДАҒЫ ДЖИП-ТУРЛАР", hero_title:"Маңғыстау<br />джип-саяхаттары", hero_text:"Ғажайып ландшафттар. Нақты шытырман оқиға. Батыс Қазақстанның есте қаларлық маршруттары.",
+    explore_tours:"Турларды қарау", chat_whatsapp:"WhatsApp-қа жазу", tour_duration:"күн", tour_people:"адам", support_short:"Ағылшынша қолдау", support_text:"Ағылшын тілін білетін гид", airport_short:"Әуежайдан көлік", airport_text:"Ақтауда қолжетімді",
     tour_type:"Бөлім", dates:"Сапар күні", travelers:"Қонақ саны", all_tours:"Барлық бағыттар", day_tour:"1 күндік тур", multi_tour:"Көпкүндік тур", group_tour:"Топтық тур", private_tour:"Жеке тур", check_availability:"Бағыттарды көру",
     featured:"ТАНЫМАЛ ТУРЛАР", popular_tours:"Ең танымал джип-турларымыз", view_tours:"Барлық турлар →", bestseller:"ХИТ",
     tour1_title:"Маңғыстаудағы ұмытылмас 3 күн", tour1_desc:"Бозжыра, Үстірт көріністері, жергілікті мәдениет және шатырдағы екі түн.", tour2_title:"4 күнде 10 көрікті жер", tour2_desc:"Бозжыра, Торыш, Шерқала және тағы жеті маңызды орын.", tour3_title:"Кепкен Тетис мұхиты арқылы — 5 күн", tour3_desc:"Маңғыстау шатқалдары, үстірттері мен тарихи орындарына бес күндік сапар.",
     from:"Бастап", person:"/ адам", view_tour:"Толығырақ →", why:"THE ROAD НЕЛІКТЕН", why_title:"Турдан да көп. Нағыз шытырман.",
-    feat1_title:"Жергілікті тәжірибелі жүргізушілер", feat1_text:"Маңғыстаудағы жылдар бойғы тәжірибе.", feat2_title:"Ағылшынша қолдау", feat2_text:"Барлық кезеңде айқын байланыс.", feat3_title:"Шағын топтар", feat3_text:"Жеке және икемді тәжірибе.", feat4_title:"Жеке турлар", feat4_text:"Қызығушылықтарыңызға сай маршрут.", feat5_title:"Суретке арналмаған маршруттар", feat5_text:"Әр бұрылыста ғажайып ландшафттар.", feat6_title:"Қауіпсіз және сенімді", feat6_text:"Тексерілген көлік және мұқият жоспар.",
+    feat1_title:"Жергілікті тәжірибелі жүргізушілер", feat1_text:"Маңғыстаудағы жылдар бойғы тәжірибе.", feat2_title:"Ағылшынша қолдау", feat2_text:"Барлық кезеңде айқын байланыс.", feat3_title:"Шағын топтар", feat3_text:"Жеке және икемді тәжірибе.", feat4_title:"Жеке турлар", feat4_text:"Қызығушылықтарыңызға сай маршрут.", feat5_title:"Фотоға лайық маршруттар", feat5_text:"Әр бұрылыста ғажайып ландшафттар.", feat6_title:"Қауіпсіз және сенімді", feat6_text:"Тексерілген көлік және мұқият жоспар.",
     destinations:"БАҒЫТТАР", dest_title:"Жер бетіндегі таңғажайып орындар", explore_dest:"Барлық бағыттар →", how:"ҚАЛАЙ ЖҰМЫС ІСТЕЙДІ", steps_title:"4 қарапайым қадам",
     step1_title:"Турды таңдаңыз", step1_text:"Турларды қарап шығыңыз немесе жеке маршрут сұраңыз.", step2_title:"Өтініш жіберіңіз", step2_text:"Күндерді және топ санын көрсетіңіз.", step3_title:"Брондауды растаңыз", step3_text:"Біз егжей-тегжей мен төлемді келісеміз.", step4_title:"Саяхатты бастаңыз", step4_text:"Гидпен кездесу және Маңғыстауды зерттеу.",
     travelers_love:"THE ROAD ЖАЙЫНДА ПІКІРЛЕР", reviews_title:"Қонақтарымыздың шынайы тарихтары", view_reviews:"Барлық пікірлер →",
@@ -83,7 +83,8 @@ document.querySelector("#inquiry-form")?.addEventListener("submit", (event) => {
       document.querySelector("#inquiry-result").textContent = "Не загрузилась библиотека отправки. Обновите страницу или свяжитесь с нами напрямую.";
       return;
     }
-    const client = window.supabase.createClient(config.url, config.publishableKey);
+    window.__roadClient ||= window.supabase.createClient(config.url, config.publishableKey);
+    const client = window.__roadClient;
     client.from("inquiries").insert({name:values.name, contact:values.contact, trip:values.trip || "", message:values.message || ""})
       .then(({error}) => {
         const result = document.querySelector("#inquiry-result");
@@ -155,6 +156,7 @@ document.querySelectorAll(".tour-card").forEach((card) => {
   const title = card.querySelector("h3")?.textContent.trim();
   const link = card.querySelector(".tour-footer a");
   if (!title || !link) return;
+  if (card.dataset.tourId) { link.href = `tour-detail.html?id=${card.dataset.tourId}`; return; }
   let id = "";
   if (title.includes("Незабываемые 3") || title.includes("Unforgettable 3")) id = "3days";
   else if (title.includes("10 достопримечательностей") || title.includes("10 Highlights")) id = "4days";

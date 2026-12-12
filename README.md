@@ -52,6 +52,12 @@ http://localhost:4173
 - `rentals.html` — жалға алу
 - `faq.html` — жиі қойылатын сұрақтар
 - `contact.html` — байланыс
+- `policy.html` — шарттар мен құпиялылық
+- `admin.html` — өтінімдер панелі (Supabase)
+
+## Дизайн және анимация
+
+`motion.css` және `motion.js` — қосымша қабат: hero-анимация, sticky-хедер, scroll-прогресс, карточкалардың пайда болуы. `prefers-reduced-motion` ескеріледі.
 
 ## Өзгерістерді GitHub-қа жіберу
 

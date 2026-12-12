@@ -1,0 +1,54 @@
+/* THE ROAD — motion & polish layer. Palette extends the existing ink/yellow/orange with Mangystau chalk + clay. */
+:root { --chalk:#efe9dc; --clay:#b4573a; --ease:cubic-bezier(.2,.7,.1,1); --shadow-warm:0 18px 40px -18px rgba(1,30,34,.35); }
+::selection { background: var(--yellow); color: var(--ink); }
+:focus-visible { outline: 2px solid var(--yellow); outline-offset: 3px; }
+
+/* Header: sticky glass that tightens on scroll */
+.header { position: sticky; top: 0; transition: height .35s var(--ease), background .35s, box-shadow .35s; backdrop-filter: blur(14px) saturate(1.4); background: rgba(7,30,33,.82); }
+.header.is-scrolled { height: 60px; background: rgba(7,30,33,.94); box-shadow: 0 10px 30px -12px rgba(0,0,0,.5); }
+.nav-links a { position: relative; }
+.nav-links a::after { content:""; position:absolute; left:0; right:0; bottom:-6px; height:2px; background:var(--yellow); transform:scaleX(0); transform-origin:left; transition:transform .35s var(--ease); }
+.nav-links a:hover::after { transform:scaleX(1); }
+.scroll-progress { position:fixed; top:0; left:0; height:3px; width:100%; z-index:50; transform:scaleX(0); transform-origin:left; background:linear-gradient(90deg,var(--orange),var(--yellow)); }
+
+/* The one orchestrated moment: hero load sequence */
+@keyframes drift { from { background-size:108%; background-position:48% 52%; } to { background-size:120%; background-position:56% 46%; } }
+@keyframes rise { from { opacity:0; transform:translateY(28px); } to { opacity:1; transform:none; } }
+@keyframes unveil { from { clip-path:inset(0 100% 0 0); opacity:.2; letter-spacing:-8px; } to { clip-path:inset(0 0 -10% 0); opacity:1; letter-spacing:-3px; } }
+@keyframes pulse-ring { 0% { box-shadow:0 0 0 0 rgba(200,117,82,.55); } 100% { box-shadow:0 0 0 16px rgba(200,117,82,0); } }
+.hero { animation: drift 26s ease-in-out infinite alternate; }
+.hero-content > * { animation: rise .9s var(--ease) both; }
+.hero-content > .eyebrow { animation-delay:.1s; }
+.hero-content > h1 { animation: unveil 1.2s var(--ease) .25s both; }
+.hero-content > .hero-text { animation-delay:.75s; }
+.hero-content > .hero-actions { animation-delay:.95s; }
+.hero-content > .hero-features { animation-delay:1.15s; }
+.hero-actions .button:first-child { animation: pulse-ring 2.4s ease-out 2.2s 3; }
+
+/* Responding to the person: buttons, cards, links */
+.button { border-radius: 999px; position: relative; overflow: hidden; transition: transform .25s var(--ease), box-shadow .25s, filter .25s; }
+.button:hover { transform: translateY(-2px); box-shadow: 0 10px 22px -8px rgba(200,117,82,.7); filter:none; }
+.button:active { transform: translateY(0) scale(.97); }
+.button::after { content:""; position:absolute; inset:0; background:linear-gradient(110deg,transparent 30%,rgba(255,255,255,.35) 50%,transparent 70%); transform:translateX(-120%); }
+.button:hover::after { transform:translateX(120%); transition:transform .8s var(--ease); }
+.tour-card { border-radius: 16px; transition: transform .45s var(--ease), box-shadow .45s; }
+.tour-card:hover { transform: translateY(-6px); box-shadow: var(--shadow-warm); }
+.tour-card img { transition: transform 1.1s var(--ease); }
+.tour-card:hover img { transform: scale(1.07); }
+.tour-card :is(.tour-image,.tour-media,figure) { overflow:hidden; }
+.tour-footer a { transition: letter-spacing .3s var(--ease), color .3s; }
+.tour-card:hover .tour-footer a { color: var(--clay); letter-spacing:.4px; }
+
+/* Scroll reveal, only for card grids and section headings (JS adds .reveal) */
+.reveal { opacity:0; transform:translateY(26px); transition: opacity .8s var(--ease), transform .8s var(--ease); transition-delay: calc(var(--i,0) * 70ms); }
+.reveal.in { opacity:1; transform:none; }
+.tour-card.reveal.in:hover { transform: translateY(-6px); transition-delay:0s; }
+
+input, select, textarea { transition: border-color .25s, box-shadow .25s; }
+input:focus, select:focus, textarea:focus { box-shadow: 0 0 0 3px rgba(252,240,133,.55); border-color: var(--orange); outline:none; }
+body { animation: rise .6s var(--ease) both; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
+  .reveal { opacity:1; transform:none; }
+}

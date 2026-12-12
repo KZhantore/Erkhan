@@ -10,6 +10,7 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Montserrat:wght@700;800&display=swap" rel="stylesheet" />
     <link rel="stylesheet" href="./styles.css" />
+    <link rel="stylesheet" href="./motion.css" />
   </head>
   <body>
     <div class="topbar">
@@ -54,7 +55,7 @@
           <p class="hero-text" data-i18n="hero_text">Otherworldly landscapes. Real adventure. Unforgettable journeys in Western Kazakhstan.</p>
           <div class="hero-actions">
             <a class="button" href="#tours" data-i18n="explore_tours">Explore Tours <span>→</span></a>
-            <a class="button button-outline" href="contact.html" data-i18n="nav_contact">Chat on WhatsApp</a>
+            <a class="button button-outline" href="https://wa.me/77000000000" target="_blank" rel="noopener" data-i18n="chat_whatsapp">Chat on WhatsApp</a>
           </div>
           <div class="hero-features">
             <div><strong>1–5</strong><span data-i18n="tour_duration">days</span></div>
@@ -114,7 +115,7 @@
             <a href="#tours-grid" data-i18n="view_tours">View all tours →</a>
           </div>
           <div class="tour-grid" id="tours-grid">
-            <article class="tour-card" data-tour="group">
+            <article class="tour-card" data-tour="group" data-tour-id="3days">
               <div class="tour-image tour-image-one"><span class="badge" data-i18n="bestseller">BESTSELLER</span></div>
               <div class="tour-card-body">
                 <h3 data-i18n="tour1_title">Unforgettable 3 Days in Mangystau</h3>
@@ -123,7 +124,7 @@
                 <div class="tour-footer"><div><small data-i18n="from">From</small><strong>$549</strong><small data-i18n="person">/ person</small></div><a href="index.html#booking" data-i18n="view_tour">View Tour →</a></div>
               </div>
             </article>
-            <article class="tour-card" data-tour="group">
+            <article class="tour-card" data-tour="group" data-tour-id="4days">
               <div class="tour-image tour-image-two"></div>
               <div class="tour-card-body">
                 <h3 data-i18n="tour2_title">10 Highlights of Mangystau — 4 Days</h3>
@@ -132,7 +133,7 @@
                 <div class="tour-footer"><div><small data-i18n="from">From</small><strong>$778</strong><small data-i18n="person">/ person</small></div><a href="index.html#booking" data-i18n="view_tour">View Tour →</a></div>
               </div>
             </article>
-            <article class="tour-card" data-tour="group">
+            <article class="tour-card" data-tour="group" data-tour-id="5days">
               <div class="tour-image tour-image-three"></div>
               <div class="tour-card-body">
                 <h3 data-i18n="tour3_title">Across the Dry Tethys Ocean — 5 Days</h3>
@@ -150,7 +151,7 @@
                 <div class="tour-footer"><div><small>От</small><strong>$1,160</strong><small>/ человек</small></div><a href="index.html#booking">Подробнее →</a></div>
               </div>
             </article>
-            <article class="tour-card" data-tour="group">
+            <article class="tour-card" data-tour="group" data-tour-id="7days">
               <div class="tour-image destination-two"></div>
               <div class="tour-card-body">
                 <h3>Discover Mangystau — 7 Days</h3>
@@ -159,7 +160,7 @@
                 <div class="tour-footer"><div><small>From</small><strong>$1,351</strong><small>/ person</small></div><a href="index.html#booking">View Tour →</a></div>
               </div>
             </article>
-            <article class="tour-card" data-tour="group">
+            <article class="tour-card" data-tour="group" data-tour-id="8days">
               <div class="tour-image destination-three"></div>
               <div class="tour-card-body">
                 <h3>8-Day Mystical Karagiye Expedition</h3>
@@ -194,7 +195,7 @@
                 <div class="tour-footer"><div><small>From</small><strong>$185</strong><small>/ person</small></div><a href="index.html#booking">Запрос →</a></div>
               </div>
             </article>
-            <article class="tour-card" data-tour="private">
+            <article class="tour-card" data-tour="private" data-tour-id="3days">
               <div class="tour-image destination-three"></div>
               <div class="tour-card-body">
                 <h3>Незабываемые 3 дня в Мангыстау</h3>
@@ -203,7 +204,7 @@
                 <div class="tour-footer"><div><small>From</small><strong>$231</strong><small>/ person</small></div><a href="index.html#booking">Запрос →</a></div>
               </div>
             </article>
-            <article class="tour-card" data-tour="private">
+            <article class="tour-card" data-tour="private" data-tour-id="8days">
               <div class="tour-image tour-image-three"></div>
               <div class="tour-card-body">
                 <h3>Мистическая экспедиция — 8 дней</h3>
@@ -212,7 +213,7 @@
                 <div class="tour-footer"><div><small>Price</small><strong>On request</strong></div><a href="index.html#booking">Запрос →</a></div>
               </div>
             </article>
-            <article class="tour-card" data-tour="private">
+            <article class="tour-card" data-tour="private" data-tour-id="10days-photo">
               <div class="tour-image tour-image-two"></div>
               <div class="tour-card-body">
                 <h3>Фотоэкспедиция — 10 дней</h3>
@@ -346,5 +347,6 @@
       <a class="whatsapp-float" href="contact.html" aria-label="Контакты">☏</a>
     </footer>
     <script src="./script.js"></script>
+      <script src="./motion.js" defer></script>
   </body>
 </html>
