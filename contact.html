@@ -15,7 +15,7 @@
     <div class="topbar">
       <div class="container topbar-inner">
         <span data-i18n="topbar_text">Местный туроператор по Казахстану</span>
-        <div><a href="tel:+77000000000">+7 700 000 00 00</a><a href="mailto:hello@theroad.kz">hello@theroad.kz</a><a href="https://wa.me/" target="_blank" rel="noreferrer">WhatsApp</a></div>
+        <div><a href="tel:+77000000000">+7 700 000 00 00</a><a href="mailto:hello@theroad.kz">hello@theroad.kz</a><a href="contact.html">Контакты</a></div>
       </div>
     </div>
     <header class="header" id="top">
@@ -48,14 +48,15 @@
     <main>
       <section class="page-hero"><div class="container"><p class="crumbs"><a href="index.html">THE ROAD</a> / Контакты</p><h1>Контакты</h1><p>Расскажите, когда и с кем вы хотите поехать, и мы подготовим маршрут.</p></div></section>
       <section class="section"><div class="container contact-layout">
-        <form class="contact-form" action="mailto:hello@theroad.kz" method="post" enctype="text/plain">
+        <form class="contact-form" id="inquiry-form">
           <label>Имя<input name="name" required autocomplete="name" /></label>
           <label>Email или телефон<input name="contact" required autocomplete="email" /></label>
           <label>Тур и даты<input name="trip" placeholder="Например: 3 дня, середина мая, 4 человека" /></label>
           <label>Сообщение<textarea name="message" rows="5"></textarea></label>
           <button class="button" type="submit">Отправить заявку</button>
+          <p id="inquiry-result" role="status" aria-live="polite"></p>
         </form>
-        <div class="contact-info"><h2>Связаться напрямую</h2><p><a href="tel:+77000000000">+7 700 000 00 00</a></p><p><a href="mailto:hello@theroad.kz">hello@theroad.kz</a></p><p><a href="https://wa.me/" target="_blank" rel="noreferrer">WhatsApp</a></p><p>Актау, Мангыстау, Казахстан</p></div>
+        <div class="contact-info"><h2>Связаться напрямую</h2><p><a href="tel:+77000000000">+7 700 000 00 00</a></p><p><a href="mailto:hello@theroad.kz">hello@theroad.kz</a></p><p>Актау, Мангыстау, Казахстан</p></div>
       </div></section>
     </main>
 
@@ -66,8 +67,10 @@
         <div><h3 data-i18n="call_us">Call / WhatsApp</h3><a href="tel:+77000000000">+7 700 000 00 00</a><a href="mailto:hello@theroad.kz">hello@theroad.kz</a></div>
                 <div><h3 data-i18n="location">Location</h3><p>Aktau, Mangystau, Kazakhstan</p></div>
       </div>
-      <a class="whatsapp-float" href="https://wa.me/" target="_blank" rel="noreferrer" aria-label="WhatsApp">☏</a>
+      <a class="whatsapp-float" href="contact.html" aria-label="Контакты">☏</a>
     </footer>
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="./supabase-config.js"></script>
     <script src="./script.js"></script>
   </body>
 </html>

@@ -72,6 +72,39 @@ document.querySelectorAll(".lang").forEach((button) => {
 
 const menuToggle = document.querySelector(".menu-toggle");
 const navLinks = document.querySelector(".nav-links");
+document.querySelector("#inquiry-form")?.addEventListener("submit", (event) => {
+  event.preventDefault();
+  const form = event.currentTarget;
+  const values = Object.fromEntries(new FormData(form).entries());
+  const config = window.THE_ROAD_SUPABASE || {};
+  const configured = Boolean(config.url && config.publishableKey);
+  if (configured) {
+    if (!window.supabase?.createClient) {
+      document.querySelector("#inquiry-result").textContent = "Не загрузилась библиотека отправки. Обновите страницу или свяжитесь с нами напрямую.";
+      return;
+    }
+    const client = window.supabase.createClient(config.url, config.publishableKey);
+    client.from("inquiries").insert({name:values.name, contact:values.contact, trip:values.trip || "", message:values.message || ""})
+      .then(({error}) => {
+        const result = document.querySelector("#inquiry-result");
+        if (error) { result.textContent = "Не удалось отправить заявку. Попробуйте позже или свяжитесь с нами напрямую."; return; }
+        form.reset();
+        result.textContent = "Заявка отправлена. Мы свяжемся с вами.";
+      }).catch(() => {
+        document.querySelector("#inquiry-result").textContent = "Не удалось связаться с сервером. Попробуйте позже или напишите нам напрямую.";
+      });
+    return;
+  }
+  document.querySelector("#inquiry-result").textContent = "Форма пока не подключена к серверу. Попробуйте позже или свяжитесь с нами напрямую.";
+});
+// Keep the core booking and legal information reachable from every static page.
+const footerGrid = document.querySelector("footer .footer-grid");
+if (footerGrid && !footerGrid.querySelector('[data-legal-links]')) {
+  const legalColumn = document.createElement("div");
+  legalColumn.dataset.legalLinks = "true";
+  legalColumn.innerHTML = '<h3>Условия</h3><a href="policy.html#booking">Бронирование</a><a href="policy.html#payment">Оплата и возврат</a><a href="policy.html#terms">Условия поездки</a><a href="policy.html#privacy">Конфиденциальность</a><a href="policy.html#notice">Юридическое уведомление</a>';
+  footerGrid.append(legalColumn);
+}
 if (menuToggle) menuToggle.addEventListener("click", () => {
   const open = navLinks.classList.toggle("open");
   menuToggle.setAttribute("aria-expanded", String(open));
@@ -112,6 +145,7 @@ const tourDetails = {
   "3days": { title:"Незабываемые 3 дня в Мангыстау", days:"3 дня", format:"Небольшая группа", price:"$549", image:"https://images.myguide-cdn.com/kazakhstan/companies/twin-national-parks-bozjyra-tuzbair-in-2-days-group-tour/large/twin-national-parks-bozjyra-tuzbair-in-2-days-group-tour-4024840.jpg", subtitle:"Бозжыра, Устюрт и триумф пустыни", description:"Комфортный маршрут для тех, кто хочет увидеть главные виды Западного Казахстана за три дня. Мы выезжаем из Актау, посещаем Бозжиру, Тузбайр, плато Устюрт и живые точки дикой природы.", itinerary:[["День 1","Актау — Бозжира — смотровые точки — ночёвка у плато."],["День 2","Восход на плато — Тузбайр — лагерь под звёздным небом."],["День 3","Утренний обзор — местные достопримечательности — возвращение в Актау."]] },
   "4days": { title:"10 достопримечательностей Мангистау — 4 дня", days:"4 дня", format:"Небольшая группа", price:"$778", image:"https://www.advantour.com/img/kazakhstan/tours/mangystau-classic-tour/bozzhyra8.jpg", subtitle:"Самые яркие точки региона", description:"Маршрут объединяет Бозжиру, Торыщ, Шеркалу и ключевые природные локации. Тёмное небо, песчаные дюны и многовековая история будут сопровождать вас в течение всей поездки.", itinerary:[["День 1","Актау — Кызылкуп — лагерь."],["День 2","Бозжира и плато Устюрт."],["День 3","Торыш — долина шаров — Шеркала."],["День 4","Бокты — погода пустыни — Актау."]] },
   "5days": { title:"Через высохший океан Тетис — 5 дней", days:"5 дней", format:"Небольшая группа", price:"$969", image:"https://centralasia-adventures.com/image/new/tours/243.jpg", subtitle:"Древние моря и каньоны Мангыстау", description:"Пять неспешных дней среди каньонов, моря сухих солончаков и скалистых плато. Маршрут включает Бозжиру, Тузбайр, Торыщ и другие знаковые места.", itinerary:[["День 1","Актау — Тузбайр."],["День 2","Бозжира и Устюрт."],["День 3","Карынжарык и каньоны."],["День 4","Торыш — Шеркала."],["День 5","Бокты — Триумф пустыни — Актау."]] },
+  "6days": { title:"Полный тур по Мангыстау — 6 дней", days:"6 дней", format:"Небольшая группа", price:"$1,160", image:"https://images.unsplash.com/photo-1500534314209-a25ddb2bd429?auto=format&fit=crop&w=1600&q=85", subtitle:"Знаковые ландшафты за шесть дней", description:"Шестидневный маршрут по плато, каньонам и природным достопримечательностям Мангыстау. Состав услуг и расписание подтверждаются перед бронированием.", itinerary:[["День 1","Встреча в Актау и выезд по маршруту."],["День 2","Кызылкуп и природные ландшафты региона."],["День 3","Бозжира и смотровые точки плато."],["День 4","Устюрт и солончак Тузбайр."],["День 5","Торыш, Шеркала и окрестности."],["День 6","Возвращение в Актау."]] },
   "7days": { title:"Откройте весь Мангыстау — 7 дней", days:"7 дней", format:"Небольшая группа", price:"$1 351", image:"https://images.unsplash.com/photo-1500534314209-a25ddb2bd429?auto=format&fit=crop&w=1600&q=85", subtitle:"Самая широкая экспедиция по региону", description:"Полная версия поездки по Мангыстау для тех, кто хочет увидеть удалённые плато, древние моря, пещеры и берега Каспия.", itinerary:[["День 1","Встреча в Актау и выезд на север."],["День 2","Бозжира и Сауэрд-Кап."],["День 3","Устюрт и Карынжарык."],["День 4","Тузбайр и каньоны."],["День 5","Торыш и Шеркала."],["День 6","Бокты и дикий побережье."],["День 7","Возвращение в Актау."]] },
   "8days": { title:"Мистическая экспедиция Карынжарык — 8 дней", days:"8 дней", format:"Небольшая группа", price:"$1 596", image:"https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=1600&q=85", subtitle:"Глубокое путешествие по плато", description:"Долгий маршрут через самые необычные ландшафты Мангыстау с двумя активными днями у Карынжарыка, Бозжиры и Тузбайра.", itinerary:[["День 1","Актау — вводный маршрут."],["День 2","Бозжира и плато."],["День 3","Тузбайр и соляные гряды."],["День 4","Карынжарык."],["День 5","Торыш и долина шаров."],["День 6","Шеркала и Бокты."],["День 7","Каспийское побережье."],["День 8","Возвращение в Актау."]] },
   "10days-photo": { title:"10-дневное расширенное приключение: Горизонты Мангыстау", days:"10 дней", format:"Индивидуальный фототур", price:"по запросу", image:"https://fuji.ch/wp-content/uploads/2025/01/FI_Alessandra_Meniconzi_Kazakhstan_Mangystau_Bozjyra_6080tkok.jpg", subtitle:"Путешествие для рассветов и закатов", description:"Размеренный маршрут для фотографов и ценителей природы. Мы выделяем больше времени на главные локации и ночную съёмку под Млечным Путём.", itinerary:[["День 1–2","Актау, побережье и база у Бозжиры."],["День 3–4","Рассветы и закаты на Устюртском плато."],["День 5–6","Тузбайр и карстовые долины."],["День 7–8","Торыш, Шеркала и Бокты."],["День 9–10","Карынжарык, Триумф пустыни и Актау."]] }
@@ -125,6 +159,7 @@ document.querySelectorAll(".tour-card").forEach((card) => {
   if (title.includes("Незабываемые 3") || title.includes("Unforgettable 3")) id = "3days";
   else if (title.includes("10 достопримечательностей") || title.includes("10 Highlights")) id = "4days";
   else if (title.includes("высохший океан") || title.includes("Dry Tethys")) id = "5days";
+  else if (title.includes("Полный тур по Мангыстау — 6 дней")) id = "6days";
   else if (title.includes("Откройте весь") || title.includes("Discover Mangystau") || title.includes("Explore All")) id = "7days";
   else if (title.includes("Мистическая экспедиция") || title.includes("Mystical")) id = "8days";
   else if (title.includes("Фотоэкспедиция — 10")) id = "10days-photo";

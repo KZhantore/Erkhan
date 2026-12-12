@@ -60,6 +60,7 @@ button, input, select { font: inherit; }
 .section-heading > a { color: var(--orange); font-size: 11px; font-weight: 800; padding-bottom: 5px; }
 .tour-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
 .tour-card { border: 1px solid #e7e5de; border-radius: 7px; overflow: hidden; background: var(--white); }
+.reviews-grid article.review-pending { grid-column: 1 / -1; min-height: auto; padding-left: 18px; }
 .tour-image { height: 188px; background-size: cover; background-position: center; position: relative; }
 .tour-image-one { background-image: url("https://images.myguide-cdn.com/kazakhstan/companies/twin-national-parks-bozjyra-tuzbair-in-2-days-group-tour/large/twin-national-parks-bozjyra-tuzbair-in-2-days-group-tour-4024840.jpg"); }
 .tour-image-two { background-image: url("https://www.advantour.com/img/kazakhstan/tours/mangystau-classic-tour/bozzhyra8.jpg"); }

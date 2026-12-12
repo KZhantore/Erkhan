@@ -68,3 +68,21 @@ git push
 ```text
 https://kzhantore.github.io/Erkhan/
 ```
+
+## Заявки и Supabase
+
+Для общей панели заявок подготовлена схема Supabase (Postgres + Auth + Row Level Security):
+
+1. В текущем Supabase-проекте выполните SQL из `supabase-schema.sql` в SQL Editor (интеграция сайта уже настроена на его URL и publishable key в `supabase-config.js`).
+2. В Auth создайте учётную запись администратора с надёжным паролем. Публичную регистрацию не включайте.
+3. Добавьте UUID учётной записи в `public.admin_users` через SQL Editor:
+
+   ```sql
+   insert into public.admin_users (user_id)
+   values ('UUID_АДМИНИСТРАТОРА');
+   ```
+
+4. Публичный ключ можно использовать в браузере; service-role key и пароль БД нельзя помещать в сайт.
+5. Откройте `admin.html` и войдите с этой учётной записью. Новые обращения с `contact.html` будут сохраняться в таблицу `inquiries`.
+
+Чтение, изменение и удаление заявок разрешено только учётным записям с UUID в `admin_users`.
