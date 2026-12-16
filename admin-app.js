@@ -43,7 +43,15 @@ document.querySelector("#login-form").addEventListener("submit", async (event) =
     email: fields.get("email"),
     password: fields.get("password")
   });
-  document.querySelector("#auth-message").textContent = error ? "Не удалось войти. Проверьте email, пароль и доступ администратора." : "";
+  if (error) {
+    let message = "Не удалось войти. Проверьте email, пароль и доступ администратора.";
+    if (error.code === "invalid_credentials") message = "Неверный email или пароль.";
+    if (error.code === "email_not_confirmed") message = "Email администратора не подтверждён. Подтвердите адрес в Supabase Authentication.";
+    if (error.code === "over_request_rate_limit") message = "Слишком много попыток входа. Подождите несколько минут.";
+    document.querySelector("#auth-message").textContent = message;
+  } else {
+    document.querySelector("#auth-message").textContent = "";
+  }
   if (!error) {
     showSignedIn(true);
     loadTours();
@@ -172,13 +180,33 @@ function textToItinerary(text) {
 
 async function resizeToJpeg(file, maxWidth = 1600) {
   let bitmap;
-  try { bitmap = await createImageBitmap(file, { imageOrientation: "from-image" }); }
-  catch { bitmap = await createImageBitmap(file); }
+  let imageUrl;
+  try {
+    if (typeof createImageBitmap === "function") {
+      try { bitmap = await createImageBitmap(file, { imageOrientation: "from-image" }); }
+      catch { bitmap = await createImageBitmap(file); }
+    }
+  } catch {
+    // Применяется для форматов, которые createImageBitmap не поддерживает.
+  }
+
+  if (!bitmap) {
+    imageUrl = URL.createObjectURL(file);
+    bitmap = await new Promise((resolve, reject) => {
+      const image = new Image();
+      image.onload = () => resolve(image);
+      image.onerror = () => reject(new Error("Формат снимка не поддерживается браузером"));
+      image.src = imageUrl;
+    });
+  }
+
   const scale = Math.min(1, maxWidth / bitmap.width);
   const canvas = document.createElement("canvas");
   canvas.width = Math.round(bitmap.width * scale);
   canvas.height = Math.round(bitmap.height * scale);
   canvas.getContext("2d").drawImage(bitmap, 0, 0, canvas.width, canvas.height);
+  if (typeof bitmap.close === "function") bitmap.close();
+  if (imageUrl) URL.revokeObjectURL(imageUrl);
   for (const quality of [0.82, 0.7, 0.55]) {
     const blob = await new Promise((resolve) => canvas.toBlob(resolve, "image/jpeg", quality));
     if (blob && blob.size < 4.5 * 1024 * 1024) return blob;
@@ -331,9 +359,10 @@ function buildTourEditor(row) {
       image = client.storage.from("tour-images").getPublicUrl(path).data.publicUrl;
       refreshSummary();
       message.textContent = "Фото загружено. Нажмите «Сохранить», чтобы оно появилось на сайте.";
-    } catch {
+    } catch (error) {
       message.className = "t-msg err";
-      message.textContent = "Не удалось загрузить фото. Попробуйте другой снимок или проверьте интернет.";
+      const detail = error?.message ? ` (${error.message})` : "";
+      message.textContent = `Не удалось загрузить фото.${detail}`;
     }
     fileInput.value = "";
   });

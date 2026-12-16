@@ -169,7 +169,6 @@ footer h3 { margin: 0 0 10px; color: var(--yellow); font-size: 11px; }
   .nav-links a { padding: 12px 0; border-bottom: 1px solid rgba(255,255,255,.08); }
   .menu-toggle { display: flex; width: 38px; height: 38px; border: 0; background: transparent; margin-left: auto; flex-direction: column; justify-content: center; gap: 5px; }
   .menu-toggle span { width: 20px; height: 2px; background: white; }
-  .nav-actions .language-switcher { display: none; }
   .booking { grid-template-columns: repeat(3, 1fr) 210px; }
   .feature-grid { grid-template-columns: repeat(3, 1fr); }
   .destination-grid { grid-template-columns: repeat(3, 1fr); }

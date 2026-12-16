@@ -64,6 +64,10 @@ on conflict (id) do update
   set public = true, file_size_limit = 5242880,
       allowed_mime_types = array['image/jpeg', 'image/png', 'image/webp'];
 
+-- Повторно выдаём право на проверку администратора.
+grant usage on schema private to authenticated;
+grant execute on function private.is_site_admin() to authenticated;
+
 drop policy if exists "Admins upload tour images" on storage.objects;
 create policy "Admins upload tour images"
   on storage.objects for insert to authenticated

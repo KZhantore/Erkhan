@@ -49,6 +49,7 @@
             <button type="button" class="lang active" data-lang="ru">RU</button>
             <button type="button" class="lang" data-lang="kk">KK</button>
             <button type="button" class="lang" data-lang="en">EN</button>
+            <button type="button" class="lang" data-lang="zh">中文</button>
           </div>
           <a class="button button-small" href="index.html#booking" data-i18n="book_tour">Book a Tour</a>
         </div>
@@ -56,17 +57,17 @@
     </header>
 
     <main>
-      <section class="page-hero"><div class="container"><p class="crumbs"><a href="index.html">THE ROAD</a> / Контакты</p><h1>Контакты</h1><p>Расскажите, когда и с кем вы хотите поехать, и мы подготовим маршрут.</p></div></section>
+      <section class="page-hero"><div class="container"><p class="crumbs"><a href="index.html">THE ROAD</a> / <span data-i18n="nav_contact">Контакты</span></p><h1 data-i18n="nav_contact">Контакты</h1><p data-i18n="contact_intro">Расскажите, когда и с кем вы хотите поехать, и мы подготовим маршрут.</p></div></section>
       <section class="section"><div class="container contact-layout">
         <form class="contact-form" id="inquiry-form">
-          <label>Имя<input name="name" required autocomplete="name" /></label>
-          <label>Email или телефон<input name="contact" required autocomplete="email" /></label>
-          <label>Тур и даты<input name="trip" placeholder="Например: 3 дня, середина мая, 4 человека" /></label>
-          <label>Сообщение<textarea name="message" rows="5"></textarea></label>
-          <button class="button" type="submit">Отправить заявку</button>
+          <label><span data-i18n="form_name">Имя</span><input name="name" required autocomplete="name" /></label>
+          <label><span data-i18n="form_contact">Email или телефон</span><input name="contact" required autocomplete="email" /></label>
+          <label><span data-i18n="form_trip">Тур и даты</span><input name="trip" placeholder="Например: 3 дня, середина мая, 4 человека" data-i18n-placeholder="form_trip_placeholder" /></label>
+          <label><span data-i18n="form_message">Сообщение</span><textarea name="message" rows="5"></textarea></label>
+          <button class="button" type="submit" data-i18n="form_submit">Отправить заявку</button>
           <p id="inquiry-result" role="status" aria-live="polite"></p>
         </form>
-        <div class="contact-info"><h2>Связаться напрямую</h2><p><a href="tel:+77009444012">+7 700 944 4012</a></p><p><a href="mailto:theroad.kz@gmail.com">theroad.kz@gmail.com</a></p><p>Актау, Мангыстау, Казахстан</p></div>
+        <div class="contact-info"><h2 data-i18n="contact_direct">Связаться напрямую</h2><p><a href="tel:+77009444012">+7 700 944 4012</a></p><p><a href="mailto:theroad.kz@gmail.com">theroad.kz@gmail.com</a></p><p data-i18n="city_country">Актау, Мангыстау, Казахстан</p></div>
       </div></section>
     </main>
 
