@@ -46,6 +46,7 @@ document.querySelector("#login-form").addEventListener("submit", async (event) =
   document.querySelector("#auth-message").textContent = error ? "Не удалось войти. Проверьте email, пароль и доступ администратора." : "";
   if (!error) {
     showSignedIn(true);
+    loadTours();
     await loadRequests();
   }
 });
@@ -137,7 +138,227 @@ if (client) {
   client.auth.getSession().then(({ data }) => {
     if (data.session) {
       showSignedIn(true);
+      loadTours();
       loadRequests();
     }
   });
+}
+
+// ---------- Туры: цены, фото, описания ----------
+const IMAGE_OK = /^(images\/[\w.-]+|https:\/\/[a-z0-9]+\.supabase\.co\/storage\/v1\/object\/public\/tour-images\/[\w.-]+)$/i;
+const SECTION_TITLES = { group: "ГРУППОВЫЕ ТУРЫ", private: "ИНДИВИДУАЛЬНЫЕ ТУРЫ", photo: "ФОТОЭКСПЕДИЦИИ" };
+const tourList = document.querySelector("#tour-list");
+const toursMessage = document.querySelector("#tours-message");
+
+function selectTab(name) {
+  const isTours = name === "tours";
+  document.querySelector("#panel-requests").hidden = isTours;
+  document.querySelector("#panel-tours").hidden = !isTours;
+  document.querySelector("#tab-requests").setAttribute("aria-selected", String(!isTours));
+  document.querySelector("#tab-tours").setAttribute("aria-selected", String(isTours));
+}
+document.querySelector("#tab-requests").addEventListener("click", () => selectTab("requests"));
+document.querySelector("#tab-tours").addEventListener("click", () => selectTab("tours"));
+
+function itineraryToText(items) {
+  return (Array.isArray(items) ? items : []).map((item) => `${item[0] ?? ""} | ${item[1] ?? ""}`).join("\n");
+}
+function textToItinerary(text) {
+  return text.split("\n").map((line) => line.trim()).filter(Boolean).map((line, index) => {
+    const cut = line.indexOf("|");
+    return cut > 0 ? [line.slice(0, cut).trim(), line.slice(cut + 1).trim()] : [`День ${index + 1}`, line];
+  });
+}
+
+async function resizeToJpeg(file, maxWidth = 1600) {
+  let bitmap;
+  try { bitmap = await createImageBitmap(file, { imageOrientation: "from-image" }); }
+  catch { bitmap = await createImageBitmap(file); }
+  const scale = Math.min(1, maxWidth / bitmap.width);
+  const canvas = document.createElement("canvas");
+  canvas.width = Math.round(bitmap.width * scale);
+  canvas.height = Math.round(bitmap.height * scale);
+  canvas.getContext("2d").drawImage(bitmap, 0, 0, canvas.width, canvas.height);
+  for (const quality of [0.82, 0.7, 0.55]) {
+    const blob = await new Promise((resolve) => canvas.toBlob(resolve, "image/jpeg", quality));
+    if (blob && blob.size < 4.5 * 1024 * 1024) return blob;
+  }
+  throw new Error("too large");
+}
+
+async function loadTours() {
+  if (!client) return;
+  const { data, error } = await client.from("tours").select("*").order("sort", { ascending: true });
+  if (error) {
+    toursMessage.textContent = "Не удалось загрузить туры. Выполните файл supabase-tours.sql в Supabase SQL Editor и проверьте, что ваш аккаунт добавлен в admin_users.";
+    return;
+  }
+  toursMessage.textContent = "";
+  renderTours(data || []);
+}
+
+function field(labelText, control, hint) {
+  const label = document.createElement("label");
+  label.append(labelText);
+  if (hint) { const small = document.createElement("small"); small.textContent = hint; label.append(small); }
+  label.append(control);
+  return label;
+}
+function textInput(value, max) {
+  const input = document.createElement("input");
+  input.type = "text"; input.value = value || ""; input.maxLength = max;
+  return input;
+}
+function textArea(value, max, extraClass) {
+  const area = document.createElement("textarea");
+  area.value = value || ""; area.maxLength = max;
+  if (extraClass) area.className = extraClass;
+  return area;
+}
+
+function renderTours(rows) {
+  tourList.replaceChildren();
+  let lastSection = "";
+  for (const row of rows) {
+    if (row.section !== lastSection) {
+      lastSection = row.section;
+      const heading = document.createElement("div");
+      heading.className = "t-group";
+      heading.textContent = SECTION_TITLES[row.section] || row.section;
+      tourList.append(heading);
+    }
+    tourList.append(buildTourEditor(row));
+  }
+  if (!rows.length) {
+    const empty = document.createElement("div");
+    empty.className = "empty";
+    empty.textContent = "Туров пока нет. Выполните supabase-tours.sql в Supabase SQL Editor.";
+    tourList.append(empty);
+  }
+}
+
+function buildTourEditor(row) {
+  const details = document.createElement("details");
+  details.className = "t-item";
+  let image = row.image || "";
+
+  const summary = document.createElement("summary");
+  const thumb = document.createElement("div");
+  thumb.className = "t-thumb";
+  const sum = document.createElement("div");
+  sum.className = "t-sum";
+  const sumTitle = document.createElement("strong");
+  const sumPrice = document.createElement("span");
+  sum.append(sumTitle, sumPrice);
+  const badge = document.createElement("span");
+  badge.className = "t-badge";
+  summary.append(thumb, sum, badge);
+
+  const form = document.createElement("div");
+  form.className = "t-form";
+
+  const price = textInput(row.price, 40);
+  const active = document.createElement("input");
+  active.type = "checkbox"; active.checked = row.active !== false;
+  const activeLabel = document.createElement("label");
+  activeLabel.className = "t-check";
+  activeLabel.append(active, "Показывать тур на сайте");
+
+  const title = textInput(row.title, 160);
+  const subtitle = textInput(row.subtitle, 200);
+  const days = textInput(row.days, 40);
+  const format = textInput(row.format, 80);
+  const description = textArea(row.description, 3000);
+  const itinerary = textArea(itineraryToText(row.itinerary), 6000, "t-itin");
+
+  const preview = document.createElement("img");
+  preview.alt = "Текущее фото тура";
+  const fileInput = document.createElement("input");
+  fileInput.type = "file"; fileInput.accept = "image/*"; fileInput.hidden = true;
+  const pick = document.createElement("button");
+  pick.type = "button"; pick.className = "button button-small"; pick.textContent = "Загрузить новое фото";
+  pick.addEventListener("click", () => fileInput.click());
+  const photoRow = document.createElement("div");
+  photoRow.className = "t-photo";
+  photoRow.append(preview, pick, fileInput);
+
+  const save = document.createElement("button");
+  save.type = "button"; save.className = "button"; save.textContent = "Сохранить";
+  const message = document.createElement("span");
+  message.className = "t-msg"; message.setAttribute("role", "status");
+  const actions = document.createElement("div");
+  actions.className = "t-actions";
+  actions.append(save, message);
+
+  const row2 = document.createElement("div");
+  row2.className = "t-row";
+  row2.append(field("Цена", price, "Как на сайте: $549 или «по запросу»"), field("Длительность", days));
+  const row3 = document.createElement("div");
+  row3.className = "t-row";
+  row3.append(field("Формат", format), field("Подзаголовок на странице тура", subtitle));
+  form.append(
+    activeLabel, row2,
+    field("Фото", photoRow, "Можно выбрать снимок из галереи телефона, он уменьшится автоматически"),
+    field("Название на странице тура", title),
+    row3,
+    field("Описание", description),
+    field("Маршрут по дням", itinerary, "Один день в строке: День 1 | Что делаем"),
+    actions
+  );
+
+  function refreshSummary() {
+    sumTitle.textContent = title.value || row.id;
+    sumPrice.textContent = `${price.value || "цена не указана"} · ${days.value}`;
+    badge.textContent = active.checked ? "На сайте" : "Скрыт";
+    badge.classList.toggle("off", !active.checked);
+    if (IMAGE_OK.test(image)) {
+      thumb.style.backgroundImage = `url("${image}")`;
+      preview.src = image;
+    }
+  }
+  refreshSummary();
+  for (const element of [title, price, days, active]) element.addEventListener("input", refreshSummary);
+
+  fileInput.addEventListener("change", async () => {
+    const file = fileInput.files?.[0];
+    if (!file) return;
+    message.className = "t-msg"; message.textContent = "Загружаю фото…";
+    try {
+      const blob = await resizeToJpeg(file);
+      const path = `${row.id}-${Date.now()}.jpg`;
+      const { error } = await client.storage.from("tour-images").upload(path, blob, { contentType: "image/jpeg", cacheControl: "31536000", upsert: false });
+      if (error) throw error;
+      image = client.storage.from("tour-images").getPublicUrl(path).data.publicUrl;
+      refreshSummary();
+      message.textContent = "Фото загружено. Нажмите «Сохранить», чтобы оно появилось на сайте.";
+    } catch {
+      message.className = "t-msg err";
+      message.textContent = "Не удалось загрузить фото. Попробуйте другой снимок или проверьте интернет.";
+    }
+    fileInput.value = "";
+  });
+
+  save.addEventListener("click", async () => {
+    message.className = "t-msg";
+    if (!title.value.trim()) { message.className = "t-msg err"; message.textContent = "Укажите название тура."; return; }
+    save.disabled = true; message.textContent = "Сохраняю…";
+    const payload = {
+      title: title.value.trim(), subtitle: subtitle.value.trim(), days: days.value.trim(), format: format.value.trim(),
+      price: price.value.trim(), description: description.value.trim(), itinerary: textToItinerary(itinerary.value),
+      image, active: active.checked
+    };
+    const { data, error } = await client.from("tours").update(payload).eq("id", row.id).select("id");
+    save.disabled = false;
+    if (error || !data?.length) {
+      message.className = "t-msg err";
+      message.textContent = error?.code === "23514"
+        ? "Не сохранено: слишком длинный текст в одном из полей."
+        : "Не сохранено. Войдите заново и проверьте, что у вашего аккаунта есть доступ администратора.";
+      return;
+    }
+    message.textContent = "Сохранено. Сайт уже обновлён.";
+  });
+
+  details.append(summary, form);
+  return details;
 }

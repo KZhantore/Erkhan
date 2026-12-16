@@ -31,7 +31,7 @@ button, input, select { font: inherit; }
 .button-outline { background: rgba(255,255,255,.11); border: 1px solid rgba(255,255,255,.34); }
 .menu-toggle { display: none; }
 
-.hero { min-height: 560px; position: relative; background: url("https://centralasia-adventures.com/image/new/tours/243.jpg") center 52%/cover no-repeat; color: var(--white); }
+.hero { min-height: 560px; position: relative; background: url("images/bozhira-rocks.jpg") center 40%/cover no-repeat; color: var(--white); }
 .hero-overlay { position: absolute; inset: 0; background: linear-gradient(90deg, rgba(1,30,34,.92) 0%, rgba(1,30,34,.68) 42%, rgba(1,30,34,.12) 75%), linear-gradient(0deg, rgba(1,30,34,.35), transparent 35%); }
 .hero-content { position: relative; z-index: 1; min-height: 520px; display: flex; flex-direction: column; justify-content: center; align-items: flex-start; padding-bottom: 36px; }
 .eyebrow { margin: 0 0 10px; color: var(--orange); font-size: 11px; letter-spacing: 2.1px; font-weight: 800; }
@@ -62,9 +62,9 @@ button, input, select { font: inherit; }
 .tour-card { border: 1px solid #e7e5de; border-radius: 7px; overflow: hidden; background: var(--white); }
 .reviews-grid article.review-pending { grid-column: 1 / -1; min-height: auto; padding-left: 18px; }
 .tour-image { height: 188px; background-size: cover; background-position: center; position: relative; }
-.tour-image-one { background-image: url("https://images.myguide-cdn.com/kazakhstan/companies/twin-national-parks-bozjyra-tuzbair-in-2-days-group-tour/large/twin-national-parks-bozjyra-tuzbair-in-2-days-group-tour-4024840.jpg"); }
-.tour-image-two { background-image: url("https://www.advantour.com/img/kazakhstan/tours/mangystau-classic-tour/bozzhyra8.jpg"); }
-.tour-image-three { background-image: url("https://centralasia-adventures.com/image/new/tours/243.jpg"); }
+.tour-image-one { background-image: url("images/bozhira-tent.jpg"); background-position: center 40%; }
+.tour-image-two { background-image: url("images/jeep-canyon.jpg"); background-position: center 58%; }
+.tour-image-three { background-image: url("images/jeep-viewpoint.jpg"); background-position: center 42%; }
 .badge { position: absolute; top: 10px; left: 10px; background: var(--orange); color: var(--white); border-radius: 3px; padding: 6px 8px; font-size: 8px; font-weight: 800; }
 .tour-card-body { padding: 16px 18px 14px; }
 .tour-card h3 { margin: 0 0 7px; font-size: 15px; }
@@ -90,7 +90,7 @@ button, input, select { font: inherit; }
 .destination strong, .destination span { position: relative; z-index: 1; }
 .destination strong { font-size: 12px; }
 .destination span { width: 28px; height: 28px; border: 1px solid rgba(255,255,255,.5); border-radius: 50%; display: grid; place-items: center; }
-.destination-one { background-image: url("https://images.unsplash.com/photo-1500534314209-a25ddb2bd429?auto=format&fit=crop&w=500&q=80"); }
+.destination-one { background-image: url("images/bozhira-rocks.jpg"); }
 .destination-two { background-image: url("https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=500&q=80"); }
 .destination-three { background-image: url("https://images.unsplash.com/photo-1493246507139-91e8fad9978e?auto=format&fit=crop&w=500&q=80"); }
 .destination-four { background-image: url("https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=500&q=80"); }
@@ -104,8 +104,8 @@ button, input, select { font: inherit; }
 .category-links a:hover { color: #b77655; }
 .collection-heading { margin-top: 64px; }
 .collection-heading > p { max-width: 310px; margin: 0; color: var(--muted); font-size: 12px; line-height: 1.6; }
-.photo-image-one { background-image: url("https://fuji.ch/wp-content/uploads/2025/01/FI_Alessandra_Meniconzi_Kazakhstan_Mangystau_Bozjyra_6080tkok.jpg"); }
-.photo-image-two { background-image: url("https://images.euronews.com/articles/stories/09/41/20/63/1920x1080_cmsv2_d2d0d948-88b5-515f-889a-bdfc80389adc-9412063.jpg"); }
+.photo-image-one { background-image: url("images/salt-lake-reflection.jpg"); background-position: center; }
+.photo-image-two { background-image: url("images/guide-window.jpg"); background-position: center 70%; }
 .activity-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
 .activity-card { min-height: 220px; display: flex; flex-direction: column; justify-content: end; padding: 18px; border-radius: 5px; color: #fff; background-position: center; background-size: cover; position: relative; isolation: isolate; overflow: hidden; }
 .activity-card::before { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(0deg, rgba(1,30,34,.9), rgba(1,30,34,.08) 90%); transition: opacity .2s ease; }
@@ -114,10 +114,10 @@ button, input, select { font: inherit; }
 .activity-card strong { margin-top: 44px; font-size: 16px; }
 .activity-card small { display: flex; justify-content: space-between; gap: 10px; margin-top: 7px; color: rgba(255,255,255,.8); font-size: 10px; }
 .activity-card b { color: var(--yellow); font-size: 17px; }
-.activity-car { background-image: url("https://images.myguide-cdn.com/kazakhstan/companies/twin-national-parks-bozjyra-tuzbair-in-2-days-group-tour/large/twin-national-parks-bozjyra-tuzbair-in-2-days-group-tour-4024840.jpg"); }
-.activity-bike { background-image: url("https://www.advantour.com/img/kazakhstan/tours/mangystau-classic-tour/bozzhyra8.jpg"); }
-.activity-moto { background-image: url("https://images.euronews.com/articles/stories/09/41/20/63/1920x1080_cmsv2_d2d0d948-88b5-515f-889a-bdfc80389adc-9412063.jpg"); }
-.activity-hike { background-image: url("https://fuji.ch/wp-content/uploads/2025/01/FI_Alessandra_Meniconzi_Kazakhstan_Mangystau_Bozjyra_6080tkok.jpg"); }
+.activity-car { background-image: url("images/jeep-mountain.jpg"); }
+.activity-bike { background-image: url("images/jeep-canyon.jpg"); }
+.activity-moto { background-image: url("images/salt-lake-reflection.jpg"); }
+.activity-hike { background-image: url("images/bozhira-rocks.jpg"); }
 
 .steps { min-height: 290px; background: #071e21; color: var(--white); padding: 58px 0; }
 .steps h2 { margin: 0 0 30px; font-family: "Montserrat", sans-serif; font-size: 32px; }
@@ -149,7 +149,7 @@ button, input, select { font: inherit; }
 .faq-list details[open] summary::after { content: "−"; }
 .faq-list p { margin: -4px 0 14px; color: var(--muted); font-size: 11px; }
 
-.cta { background: linear-gradient(90deg, rgba(1,30,34,.82), rgba(1,30,34,.26)), url("https://centralasia-adventures.com/image/new/tours/243.jpg") center/cover; color: var(--white); }
+.cta { background: linear-gradient(90deg, rgba(1,30,34,.82), rgba(1,30,34,.26)), url("images/bozhira-rocks.jpg") center/cover; color: var(--white); }
 .cta-inner { min-height: 210px; display: flex; align-items: center; justify-content: space-between; }
 .cta h2 { margin: 0 0 8px; font-family: "Montserrat", sans-serif; font-size: 34px; }
 .cta .eyebrow { color: var(--yellow); }
@@ -280,3 +280,16 @@ footer h3 { margin: 0 0 10px; color: var(--yellow); font-size: 11px; }
 .contact-info h2 { margin: 0 0 14px; font-size: 20px; }
 .contact-info p { margin: 0 0 8px; font-size: 14px; }
 @media (max-width: 720px) { .contact-layout { grid-template-columns: 1fr; gap: 32px; } .rent-list li { flex-direction: column; gap: 2px; } .rent-list span { text-align: left; } }
+
+/* Stats + gallery (real photos) */
+.trust-stats { background: var(--ink); color: var(--white); padding: 44px 0; }
+.trust-stats .eyebrow { color: var(--yellow); text-align: center; margin: 0 0 24px; }
+.trust-stats-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; text-align: center; }
+.trust-stats-grid strong { display: block; font: 800 clamp(34px, 5vw, 56px)/1 "Montserrat", sans-serif; color: var(--yellow); }
+.trust-stats-grid span { display: block; margin-top: 8px; font-size: 14px; color: rgba(255,255,255,.85); }
+.gallery-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 12px; margin-top: 28px; }
+.gallery-grid img { width: 100%; height: 100%; aspect-ratio: 3 / 4; object-fit: cover; border-radius: 4px; display: block; }
+.gallery-grid figure { margin: 0; }
+@media (max-width: 760px) { .trust-stats-grid { grid-template-columns: repeat(2, 1fr); gap: 28px 12px; } .gallery-grid { grid-template-columns: repeat(2, 1fr); gap: 8px; } .gallery-grid figure:last-child { grid-column: 1 / -1; } .gallery-grid figure:last-child img { aspect-ratio: 16 / 10; } }
+
+[hidden] { display: none !important; }

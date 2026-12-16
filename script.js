@@ -1,6 +1,6 @@
 const translations = {
   ru: {
-    topbar_text:"Местный туроператор по Казахстану", nav_attractions:"Достопримечательности", attr_eyebrow:"ПРИРОДНЫЕ ДОСТОПРИМЕЧАТЕЛЬНОСТИ", attr_title:"Места, которые мы вам покажем", links_tours:"Туры",
+    topbar_text:"Местный туроператор по Казахстану", nav_attractions:"Достопримечательности", attr_eyebrow:"ПРИРОДНЫЕ ДОСТОПРИМЕЧАТЕЛЬНОСТИ", attr_title:"Места, которые мы вам покажем", stats_eyebrow:"ОПЫТ, КОТОРОМУ МОЖНО ДОВЕРЯТЬ", stat1:"года опыта", stat2:"довольных путешественников", stat3:"проведённых туров", stat4:"стран, откуда приезжали гости", gal_eyebrow:"ФОТО ИЗ ПОЕЗДОК", gal_title:"Места, которые не передаст экран", links_tours:"Туры",
     nav_tours:"Туры", nav_destinations:"Направления", nav_private:"Индивидуальные туры", nav_about:"О нас", nav_reviews:"Отзывы", nav_faq:"Вопросы", nav_contact:"Контакты", book_tour:"Забронировать", menu_open:"Открыть меню", menu_close:"Закрыть меню", group_tour:"Групповые туры", photo_tours:"Фотоэкспедиции", adventures_nav:"Приключения и аренда", traveler_1:"1 человек", traveler_2:"2 человека", traveler_34:"3–4 человека", traveler_5:"5+ человек",
     hero_eyebrow:"ДЖИП-ТУРЫ ПО ЗАПАДНОМУ КАЗАХСТАНУ", hero_title:"Мангыстау<br />джип-путешествия", hero_text:"Нереальные пейзажи. Настоящее приключение. Незабываемые маршруты Западного Казахстана.",
     explore_tours:"Смотреть туры", chat_whatsapp:"Написать в WhatsApp", tour_duration:"дней", tour_people:"человек", support_short:"Английская поддержка", support_text:"Гид с английским", airport_short:"Трансфер из аэропорта", airport_text:"Доступен в Актау",
@@ -16,7 +16,7 @@ const translations = {
     ready:"ГОТОВЫ К СВОЕЙ ИСТОРИИ?", cta_title:"Спланируем ваше приключение в Мангыстау", cta_text:"Напишите в WhatsApp или на почту — мы подберём идеальный тур.", send_email:"Написать на почту", call_us:"Телефон / WhatsApp", email_us:"Почта", location:"Локация", footer_text:"Местные маршруты. Местные истории. Настоящее приключение в Мангыстау."
   },
   kk: {
-    topbar_text:"Қазақстандағы жергілікті туроператор", nav_attractions:"Көрікті жерлер", attr_eyebrow:"ТАБИҒИ КӨРІКТІ ЖЕРЛЕР", attr_title:"Біз сізге көрсететін орындар", links_tours:"Турлар",
+    topbar_text:"Қазақстандағы жергілікті туроператор", nav_attractions:"Көрікті жерлер", attr_eyebrow:"ТАБИҒИ КӨРІКТІ ЖЕРЛЕР", attr_title:"Біз сізге көрсететін орындар", stats_eyebrow:"СЕНІМГЕ ЛАЙЫҚ ТӘЖІРИБЕ", stat1:"жыл тәжірибе", stat2:"қанағат қалған саяхатшы", stat3:"өткізілген тур", stat4:"елден келген қонақтар", gal_eyebrow:"САПАРДАН ФОТОЛАР", gal_title:"Экран толық көрсете алмайтын орындар", links_tours:"Турлар",
     nav_tours:"Турлар", nav_destinations:"Бағыттар", nav_private:"Жеке турлар", nav_about:"Біз туралы", nav_reviews:"Пікірлер", nav_faq:"Сұрақтар", nav_contact:"Байланыс", book_tour:"Брондау", menu_open:"Мәзірді ашу", menu_close:"Мәзірді жабу", group_tour:"Топтық турлар", photo_tours:"Фотоэкспедициялар", adventures_nav:"Шытырман сапар және жалға алу", traveler_1:"1 адам", traveler_2:"2 адам", traveler_34:"3–4 адам", traveler_5:"5+ адам",
     hero_eyebrow:"БАТЫС ҚАЗАҚСТАНДАҒЫ ДЖИП-ТУРЛАР", hero_title:"Маңғыстау<br />джип-саяхаттары", hero_text:"Ғажайып ландшафттар. Нақты шытырман оқиға. Батыс Қазақстанның есте қаларлық маршруттары.",
     explore_tours:"Турларды қарау", chat_whatsapp:"WhatsApp-қа жазу", tour_duration:"күн", tour_people:"адам", support_short:"Ағылшынша қолдау", support_text:"Ағылшын тілін білетін гид", airport_short:"Әуежайдан көлік", airport_text:"Ақтауда қолжетімді",
@@ -32,7 +32,7 @@ const translations = {
     ready:"ӨЗ ТАРИХЫҢЫЗҒА ДАЙЫНСЫЗ БА?", cta_title:"Маңғыстау шытырманын жоспарлайық", cta_text:"WhatsApp немесе email арқылы хабарласыңыз — тамаша турды таңдаймыз.", send_email:"Email жіберу", call_us:"Телефон / WhatsApp", email_us:"Email", location:"Орналасқан жері", footer_text:"Жергілікті маршруттар. Жергілікті әңгімелер. Маңғыстаудағы нақты шытырман."
   },
   en: {
-    topbar_text:"Local tour operator in Kazakhstan", nav_attractions:"Attractions", attr_eyebrow:"NATURAL ATTRACTIONS", attr_title:"Places we will show you", links_tours:"Tours",
+    topbar_text:"Local tour operator in Kazakhstan", nav_attractions:"Attractions", attr_eyebrow:"NATURAL ATTRACTIONS", attr_title:"Places we will show you", stats_eyebrow:"EXPERIENCE YOU CAN TRUST", stat1:"years of experience", stat2:"happy travelers", stat3:"completed tours", stat4:"countries our travelers come from", gal_eyebrow:"FROM OUR TRIPS", gal_title:"Places no screen can capture", links_tours:"Tours",
     nav_tours:"Tours", nav_destinations:"Destinations", nav_private:"Private Tours", nav_about:"About", nav_reviews:"Reviews", nav_faq:"FAQ", nav_contact:"Contact", book_tour:"Book a Tour", menu_open:"Open menu", menu_close:"Close menu", group_tour:"Group tours", photo_tours:"Photo expeditions", adventures_nav:"Adventure & rentals", traveler_1:"1 traveler", traveler_2:"2 travelers", traveler_34:"3–4 travelers", traveler_5:"5+ travelers",
     hero_eyebrow:"JEEP TOURS IN WESTERN KAZAKHSTAN", hero_title:"Mangystau<br />Jeep Expeditions", hero_text:"Otherworldly landscapes. Real adventure. Unforgettable journeys in Western Kazakhstan.",
     explore_tours:"Explore Tours", chat_whatsapp:"Chat on WhatsApp", tour_duration:"days", tour_people:"people", support_short:"English support", support_text:"English-speaking guide", airport_short:"Airport pickup", airport_text:"Available in Aktau",
@@ -141,44 +141,4 @@ if (dateInput) dateInput.min = [today.getFullYear(), String(today.getMonth() + 1
 let savedLanguage = "ru";
 try { savedLanguage = localStorage.getItem("the-road-language") || "ru"; } catch {}
 setLanguage(savedLanguage);
-
-const tourDetails = {
-  "3days": { title:"Незабываемые 3 дня в Мангыстау", days:"3 дня", format:"Небольшая группа", price:"$549", image:"https://images.myguide-cdn.com/kazakhstan/companies/twin-national-parks-bozjyra-tuzbair-in-2-days-group-tour/large/twin-national-parks-bozjyra-tuzbair-in-2-days-group-tour-4024840.jpg", subtitle:"Бозжыра, Устюрт и триумф пустыни", description:"Комфортный маршрут для тех, кто хочет увидеть главные виды Западного Казахстана за три дня. Мы выезжаем из Актау, посещаем Бозжиру, Тузбайр, плато Устюрт и живые точки дикой природы.", itinerary:[["День 1","Актау — Бозжира — смотровые точки — ночёвка у плато."],["День 2","Восход на плато — Тузбайр — лагерь под звёздным небом."],["День 3","Утренний обзор — местные достопримечательности — возвращение в Актау."]] },
-  "4days": { title:"10 достопримечательностей Мангистау — 4 дня", days:"4 дня", format:"Небольшая группа", price:"$778", image:"https://www.advantour.com/img/kazakhstan/tours/mangystau-classic-tour/bozzhyra8.jpg", subtitle:"Самые яркие точки региона", description:"Маршрут объединяет Бозжиру, Торыщ, Шеркалу и ключевые природные локации. Тёмное небо, песчаные дюны и многовековая история будут сопровождать вас в течение всей поездки.", itinerary:[["День 1","Актау — Кызылкуп — лагерь."],["День 2","Бозжира и плато Устюрт."],["День 3","Торыш — долина шаров — Шеркала."],["День 4","Бокты — погода пустыни — Актау."]] },
-  "5days": { title:"Через высохший океан Тетис — 5 дней", days:"5 дней", format:"Небольшая группа", price:"$969", image:"https://centralasia-adventures.com/image/new/tours/243.jpg", subtitle:"Древние моря и каньоны Мангыстау", description:"Пять неспешных дней среди каньонов, моря сухих солончаков и скалистых плато. Маршрут включает Бозжиру, Тузбайр, Торыщ и другие знаковые места.", itinerary:[["День 1","Актау — Тузбайр."],["День 2","Бозжира и Устюрт."],["День 3","Карынжарык и каньоны."],["День 4","Торыш — Шеркала."],["День 5","Бокты — Триумф пустыни — Актау."]] },
-  "6days": { title:"Полный тур по Мангыстау — 6 дней", days:"6 дней", format:"Небольшая группа", price:"$1,160", image:"https://images.unsplash.com/photo-1500534314209-a25ddb2bd429?auto=format&fit=crop&w=1600&q=85", subtitle:"Знаковые ландшафты за шесть дней", description:"Шестидневный маршрут по плато, каньонам и природным достопримечательностям Мангыстау. Состав услуг и расписание подтверждаются перед бронированием.", itinerary:[["День 1","Встреча в Актау и выезд по маршруту."],["День 2","Кызылкуп и природные ландшафты региона."],["День 3","Бозжира и смотровые точки плато."],["День 4","Устюрт и солончак Тузбайр."],["День 5","Торыш, Шеркала и окрестности."],["День 6","Возвращение в Актау."]] },
-  "7days": { title:"Откройте весь Мангыстау — 7 дней", days:"7 дней", format:"Небольшая группа", price:"$1 351", image:"https://images.unsplash.com/photo-1500534314209-a25ddb2bd429?auto=format&fit=crop&w=1600&q=85", subtitle:"Самая широкая экспедиция по региону", description:"Полная версия поездки по Мангыстау для тех, кто хочет увидеть удалённые плато, древние моря, пещеры и берега Каспия.", itinerary:[["День 1","Встреча в Актау и выезд на север."],["День 2","Бозжира и Сауэрд-Кап."],["День 3","Устюрт и Карынжарык."],["День 4","Тузбайр и каньоны."],["День 5","Торыш и Шеркала."],["День 6","Бокты и дикий побережье."],["День 7","Возвращение в Актау."]] },
-  "8days": { title:"Мистическая экспедиция Карынжарык — 8 дней", days:"8 дней", format:"Небольшая группа", price:"$1 596", image:"https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=1600&q=85", subtitle:"Глубокое путешествие по плато", description:"Долгий маршрут через самые необычные ландшафты Мангыстау с двумя активными днями у Карынжарыка, Бозжиры и Тузбайра.", itinerary:[["День 1","Актау — вводный маршрут."],["День 2","Бозжира и плато."],["День 3","Тузбайр и соляные гряды."],["День 4","Карынжарык."],["День 5","Торыш и долина шаров."],["День 6","Шеркала и Бокты."],["День 7","Каспийское побережье."],["День 8","Возвращение в Актау."]] },
-  "10days-photo": { title:"10-дневное расширенное приключение: Горизонты Мангыстау", days:"10 дней", format:"Индивидуальный фототур", price:"по запросу", image:"https://fuji.ch/wp-content/uploads/2025/01/FI_Alessandra_Meniconzi_Kazakhstan_Mangystau_Bozjyra_6080tkok.jpg", subtitle:"Путешествие для рассветов и закатов", description:"Размеренный маршрут для фотографов и ценителей природы. Мы выделяем больше времени на главные локации и ночную съёмку под Млечным Путём.", itinerary:[["День 1–2","Актау, побережье и база у Бозжиры."],["День 3–4","Рассветы и закаты на Устюртском плато."],["День 5–6","Тузбайр и карстовые долины."],["День 7–8","Торыш, Шеркала и Бокты."],["День 9–10","Карынжарык, Триумф пустыни и Актау."]] }
-};
-
-document.querySelectorAll(".tour-card").forEach((card) => {
-  const title = card.querySelector("h3")?.textContent.trim();
-  const link = card.querySelector(".tour-footer a");
-  if (!title || !link) return;
-  if (card.dataset.tourId) { link.href = `tour-detail.html?id=${card.dataset.tourId}`; return; }
-  let id = "";
-  if (title.includes("Незабываемые 3") || title.includes("Unforgettable 3")) id = "3days";
-  else if (title.includes("10 достопримечательностей") || title.includes("10 Highlights")) id = "4days";
-  else if (title.includes("высохший океан") || title.includes("Dry Tethys")) id = "5days";
-  else if (title.includes("Полный тур по Мангыстау — 6 дней")) id = "6days";
-  else if (title.includes("Откройте весь") || title.includes("Discover Mangystau") || title.includes("Explore All")) id = "7days";
-  else if (title.includes("Мистическая экспедиция") || title.includes("Mystical")) id = "8days";
-  else if (title.includes("Фотоэкспедиция — 10")) id = "10days-photo";
-  if (id) link.href = `tour-detail.html?id=${id}`;
-});
-
-const detailId = new URLSearchParams(window.location.search).get("id");
-if (detailId && tourDetails[detailId]) {
-  const tour = tourDetails[detailId];
-  document.title = `${tour.title} — THE ROAD`;
-  document.querySelector("#detail-hero").style.backgroundImage = `url("${tour.image}")`;
-  document.querySelector("#detail-title").textContent = tour.title;
-  document.querySelector("#detail-breadcrumb").textContent = tour.title;
-  document.querySelector("#detail-days").textContent = tour.days;
-  document.querySelector("#detail-format").textContent = tour.format;
-  document.querySelector("#detail-subtitle").textContent = tour.subtitle;
-  document.querySelector("#detail-description").textContent = tour.description;
-  document.querySelector("#detail-price").textContent = tour.price;
-  document.querySelector("#detail-itinerary").innerHTML = tour.itinerary.map(([day, text]) => `<li><strong>${day}</strong><span>${text}</span></li>`).join("");
-}
+// Данные туров, карточки и страницы туров обслуживает tours-live.js (таблица tours в Supabase).
