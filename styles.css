@@ -1,4 +1,11 @@
+/* Шрифт Gilroy (бесплатная версия от Radomir Tinkov, лицензия: fonts/Gilroy-FREE-EULA.pdf).
+   В ней два начертания: Light для обычного текста и ExtraBold для жирного.
+   Казахских букв (ә, ғ, қ…) в ней нет, поэтому казахская версия сайта набрана Manrope (см. redesign.css). */
+@font-face { font-family: "Gilroy"; src: url("fonts/Gilroy-Light.woff") format("woff"); font-weight: 100 500; font-style: normal; font-display: swap; }
+@font-face { font-family: "Gilroy"; src: url("fonts/Gilroy-ExtraBold.woff") format("woff"); font-weight: 600 900; font-style: normal; font-display: swap; }
+
 :root {
+  --font: "Gilroy", "Manrope", system-ui, sans-serif;
   --ink: #011e22;
   --ink-soft: #102f33;
   --yellow: #fcf085;
@@ -11,13 +18,13 @@
 
 * { box-sizing: border-box; }
 html { scroll-behavior: smooth; }
-body { margin: 0; font-family: "Manrope", sans-serif; color: var(--ink); background: var(--white); }
+body { margin: 0; font-family: var(--font); color: var(--ink); background: var(--white); }
 a { color: inherit; text-decoration: none; }
 button, input, select { font: inherit; }
 .container { width: min(1180px, calc(100% - 48px)); margin-inline: auto; }
 .header { height: 72px; background: #071e21; color: var(--white); position: relative; z-index: 20; }
 .nav { height: 100%; display: flex; align-items: center; gap: 28px; }
-.brand { color: var(--yellow); font-family: "Montserrat", sans-serif; font-weight: 800; font-size: 17px; letter-spacing: 2.5px; }
+.brand { color: var(--yellow); font-family: var(--font); font-weight: 800; font-size: 17px; letter-spacing: 2.5px; }
 .nav-links { margin-left: auto; display: flex; align-items: center; gap: 24px; }
 .nav-links a { font-size: 12px; font-weight: 700; opacity: .95; }
 .nav-links a:hover { color: var(--yellow); }
@@ -36,7 +43,7 @@ button, input, select { font: inherit; }
 .hero-content { position: relative; z-index: 1; min-height: 520px; display: flex; flex-direction: column; justify-content: center; align-items: flex-start; padding-bottom: 36px; }
 .eyebrow { margin: 0 0 10px; color: var(--orange); font-size: 11px; letter-spacing: 2.1px; font-weight: 800; }
 .hero .eyebrow { color: var(--yellow); }
-.hero h1 { margin: 0; max-width: 650px; font-family: "Montserrat", sans-serif; font-size: clamp(48px, 6vw, 76px); line-height: .94; letter-spacing: -3px; }
+.hero h1 { margin: 0; max-width: 650px; font-family: var(--font); font-size: clamp(48px, 6vw, 76px); line-height: .94; letter-spacing: -3px; }
 .hero-text { max-width: 480px; margin: 18px 0 22px; color: rgba(255,255,255,.87); font-size: 16px; }
 .hero-actions { display: flex; gap: 10px; }
 .hero-features { display: flex; gap: 38px; margin-top: 28px; }
@@ -56,7 +63,7 @@ button, input, select { font: inherit; }
 
 .section { padding: 74px 0; }
 .section-heading { display: flex; align-items: end; justify-content: space-between; margin-bottom: 28px; }
-.section-heading h2 { margin: 0; font-family: "Montserrat", sans-serif; font-size: 34px; letter-spacing: -1.4px; }
+.section-heading h2 { margin: 0; font-family: var(--font); font-size: 34px; letter-spacing: -1.4px; }
 .section-heading > a { color: var(--orange); font-size: 11px; font-weight: 800; padding-bottom: 5px; }
 .tour-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
 .tour-card { border: 1px solid #e7e5de; border-radius: 7px; overflow: hidden; background: var(--white); }
@@ -120,7 +127,7 @@ button, input, select { font: inherit; }
 .activity-hike { background-image: url("images/bozhira-rocks.jpg"); }
 
 .steps { min-height: 290px; background: #071e21; color: var(--white); padding: 58px 0; }
-.steps h2 { margin: 0 0 30px; font-family: "Montserrat", sans-serif; font-size: 32px; }
+.steps h2 { margin: 0 0 30px; font-family: var(--font); font-size: 32px; }
 .step-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px; }
 .step-grid > div { display: grid; grid-template-columns: 40px 1fr; gap: 12px; }
 .step-grid b { color: rgba(255,255,255,.18); font-size: 20px; }
@@ -141,7 +148,7 @@ button, input, select { font: inherit; }
 
 .faq-section { background: #fff; padding-top: 58px; }
 .faq-layout { display: grid; grid-template-columns: 1fr 1.35fr; gap: 70px; }
-.faq-layout h2 { margin: 0; font-family: "Montserrat", sans-serif; font-size: 34px; }
+.faq-layout h2 { margin: 0; font-family: var(--font); font-size: 34px; }
 .faq-list details { border-bottom: 1px solid var(--line); }
 .faq-list summary { height: 48px; display: flex; align-items: center; justify-content: space-between; cursor: pointer; list-style: none; font-size: 12px; font-weight: 800; }
 .faq-list summary::-webkit-details-marker { display: none; }
@@ -151,7 +158,7 @@ button, input, select { font: inherit; }
 
 .cta { background: linear-gradient(90deg, rgba(1,30,34,.82), rgba(1,30,34,.26)), url("images/bozhira-rocks.jpg") center/cover; color: var(--white); }
 .cta-inner { min-height: 210px; display: flex; align-items: center; justify-content: space-between; }
-.cta h2 { margin: 0 0 8px; font-family: "Montserrat", sans-serif; font-size: 34px; }
+.cta h2 { margin: 0 0 8px; font-family: var(--font); font-size: 34px; }
 .cta .eyebrow { color: var(--yellow); }
 .cta p:not(.eyebrow) { margin: 0; font-size: 12px; }
 .cta-actions { display: flex; gap: 8px; }
@@ -238,10 +245,10 @@ footer h3 { margin: 0 0 10px; color: var(--yellow); font-size: 11px; }
 .detail-hero::before { content: ""; position: absolute; inset: 0; background: linear-gradient(0deg, rgba(1,30,34,.92), rgba(1,30,34,.08) 75%); }
 .detail-hero-inner { position: relative; z-index: 1; padding: 64px 0 48px; }
 .detail-hero .crumbs { color: rgba(255,255,255,.82); font-size: 11px; }
-.detail-hero h1 { max-width: 760px; margin: 12px 0 14px; font-family: "Montserrat", sans-serif; font-size: clamp(38px, 5vw, 62px); line-height: 1.02; }
+.detail-hero h1 { max-width: 760px; margin: 12px 0 14px; font-family: var(--font); font-size: clamp(38px, 5vw, 62px); line-height: 1.02; }
 .detail-summary { display: flex; flex-wrap: wrap; gap: 18px; margin: 0; color: rgba(255,255,255,.9); font-size: 12px; }
 .detail-layout { display: grid; grid-template-columns: minmax(0, 1.55fr) minmax(260px, .45fr); gap: 48px; align-items: start; }
-.detail-layout h2 { margin: 0 0 18px; font-family: "Montserrat", sans-serif; font-size: 30px; }
+.detail-layout h2 { margin: 0 0 18px; font-family: var(--font); font-size: 30px; }
 .detail-layout h3 { margin: 26px 0 10px; font-size: 18px; }
 .detail-layout p, .detail-layout li { color: #4f6568; line-height: 1.75; font-size: 14px; }
 .itinerary { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line); }
@@ -259,7 +266,7 @@ footer h3 { margin: 0 0 10px; color: var(--yellow); font-size: 11px; }
 /* --- multi-page --- */
 .nav-links a[aria-current="page"] { color: var(--yellow); }
 .page-hero { background: var(--ink); color: var(--white); padding: 52px 0 44px; }
-.page-hero h1 { margin: 6px 0 10px; font-family: "Montserrat", sans-serif; font-size: clamp(28px, 4vw, 44px); }
+.page-hero h1 { margin: 6px 0 10px; font-family: var(--font); font-size: clamp(28px, 4vw, 44px); }
 .page-hero p { margin: 0; max-width: 60ch; color: rgba(255,255,255,.78); font-size: 14px; }
 .page-hero .crumbs { font-size: 11px; color: var(--yellow); }
 .page-hero .crumbs a:hover { text-decoration: underline; }
@@ -284,7 +291,7 @@ footer h3 { margin: 0 0 10px; color: var(--yellow); font-size: 11px; }
 .trust-stats { background: var(--ink); color: var(--white); padding: 44px 0; }
 .trust-stats .eyebrow { color: var(--yellow); text-align: center; margin: 0 0 24px; }
 .trust-stats-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; text-align: center; }
-.trust-stats-grid strong { display: block; font: 800 clamp(34px, 5vw, 56px)/1 "Montserrat", sans-serif; color: var(--yellow); }
+.trust-stats-grid strong { display: block; font: 800 clamp(34px, 5vw, 56px)/1 var(--font); color: var(--yellow); }
 .trust-stats-grid span { display: block; margin-top: 8px; font-size: 14px; color: rgba(255,255,255,.85); }
 .gallery-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 12px; margin-top: 28px; }
 .gallery-grid img { width: 100%; height: 100%; aspect-ratio: 3 / 4; object-fit: cover; border-radius: 4px; display: block; }

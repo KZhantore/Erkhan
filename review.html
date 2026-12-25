@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#011e22" />
+    <meta name="description" content="Расскажите о поездке с THE ROAD: ваш отзыв поможет другим путешественникам." />
+    <title data-i18n="title_review">Оставить отзыв — THE ROAD</title>
+    <link rel="icon" href="./favicon.svg" type="image/svg+xml" />
+    <link rel="canonical" href="https://kzhantore.github.io/Erkhan/review.html" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="THE ROAD" />
+    <meta property="og:title" content="Оставить отзыв — THE ROAD" />
+    <meta property="og:description" content="Расскажите о поездке с THE ROAD: ваш отзыв поможет другим путешественникам." />
+    <meta property="og:url" content="https://kzhantore.github.io/Erkhan/review.html" />
+    <meta property="og:image" content="https://kzhantore.github.io/Erkhan/og-image.jpg" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="./styles.css?v=2026-12-31d" />
+    <link rel="stylesheet" href="./motion.css?v=2026-12-31d" />
+    <link rel="stylesheet" href="./redesign.css?v=2026-12-31d" />
+  </head>
+  <body class="home inner">
+    <header class="header" id="top">
+      <div class="container nav">
+        <a class="brand" href="index.html" aria-label="THE ROAD — на главную" data-i18n-aria-label="home_label">
+          <svg class="brand-mark" viewBox="0 0 28 30" aria-hidden="true"><path d="M4.5 29V13.5a9.5 9.5 0 0 1 19 0V29" fill="none" stroke="currentColor" stroke-width="3.6"/><path d="M14 14.5 20 29H8z" fill="currentColor"/></svg><span>THE ROAD</span>
+        </a>
+        <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="nav-links" aria-label="Открыть меню">
+          <span></span><span></span><span></span>
+        </button>
+        <nav class="nav-links" id="nav-links" aria-label="Основное меню" data-i18n-aria-label="nav_label">
+          <a href="about.html" data-i18n="nav_company">О компании</a>
+          <a href="tours.html" data-i18n="nav_tours">Туры</a>
+          <a href="rentals.html" data-i18n="nav_rent">Аренда</a>
+          <a href="attractions.html" data-i18n="nav_attractions">Достопримечательности</a>
+          <a href="faq.html" data-i18n="nav_faq">Вопросы</a>
+          <a href="contact.html" data-i18n="nav_contact">Контакты</a>
+        </nav>
+        <div class="nav-actions">
+          <div class="language-switcher">
+            <svg class="lang-globe" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3Z"/></svg>
+            <select class="lang-select" aria-label="Язык" data-i18n-aria-label="lang_label">
+              <option value="ru" lang="ru">Русский</option>
+              <option value="kk" lang="kk">Қазақша</option>
+              <option value="en" lang="en">English</option>
+              <option value="tr" lang="tr">Türkçe</option>
+              <option value="de" lang="de">Deutsch</option>
+              <option value="ko" lang="ko">한국어</option>
+              <option value="zh" lang="zh-Hans">中文</option>
+            </select>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <main id="main">
+      <section class="page-hero"><div class="container"><p class="crumbs"><a href="index.html">THE ROAD</a> / <span data-i18n="review_crumb">Отзыв</span></p><h1 data-i18n="review_h1">Оставить отзыв</h1><p data-i18n="review_intro">Расскажите, как прошла поездка. Ваш отзыв поможет другим путешественникам выбрать маршрут.</p></div></section>
+      <section class="section"><div class="container contact-layout">
+        <form class="contact-form inquiry-form" id="review-form">
+          <fieldset>
+            <legend data-i18n="review_section_trip">Ваша поездка</legend>
+            <div class="span-2 form-field">
+              <span id="rating-label"><span data-i18n="review_rating">Оценка</span> *</span>
+              <div class="star-input" role="radiogroup" aria-labelledby="rating-label"><input type="radio" name="rating" value="5" id="star-5" required /><label for="star-5" title="5"><span class="visually-hidden">5</span>★</label><input type="radio" name="rating" value="4" id="star-4" /><label for="star-4" title="4"><span class="visually-hidden">4</span>★</label><input type="radio" name="rating" value="3" id="star-3" /><label for="star-3" title="3"><span class="visually-hidden">3</span>★</label><input type="radio" name="rating" value="2" id="star-2" /><label for="star-2" title="2"><span class="visually-hidden">2</span>★</label><input type="radio" name="rating" value="1" id="star-1" /><label for="star-1" title="1"><span class="visually-hidden">1</span>★</label></div>
+            </div>
+            <label class="span-2"><span data-i18n="form_tour">Тур</span>
+              <select name="tour" id="form-tour">
+                <option value="" data-i18n="review_tour_none">Не помню / другое</option>
+                <optgroup label="Групповые туры" data-i18n-label="group_tour" data-section="group"></optgroup>
+                <optgroup label="Индивидуальные туры" data-i18n-label="private_tour" data-section="private"></optgroup>
+                <optgroup label="Фотоэкспедиции" data-i18n-label="photo_tours" data-section="photo"></optgroup>
+              </select>
+            </label>
+            <label><span data-i18n="review_month">Когда ездили</span><input type="month" name="month" id="review-month" /></label>
+            <label><span data-i18n="form_country">Страна</span><input name="country" maxlength="60" autocomplete="country-name" placeholder="Например: Германия" data-i18n-placeholder="form_country_placeholder" /></label>
+            <label class="span-2"><span><span data-i18n="review_text">Ваш отзыв</span> *</span><textarea name="text" rows="6" required minlength="20" maxlength="2000" placeholder="Что понравилось, что запомнилось, кому порекомендуете…" data-i18n-placeholder="review_text_placeholder"></textarea></label>
+            <div class="span-2 form-field">
+              <span data-i18n="review_photos">Фото из поездки (до 3, по желанию)</span>
+              <div class="photo-picker">
+                <div class="photo-thumbs" id="review-thumbs"></div>
+                <label class="photo-add" id="photo-add"><input type="file" name="photos" id="review-photos" accept="image/*" multiple /><span aria-hidden="true">+</span><span data-i18n="review_photos_add">Добавить фото</span></label>
+              </div>
+              <small class="photo-hint" data-i18n="review_photos_hint">Фото уменьшатся автоматически. Не загружайте снимки, где видны чужие лица без их согласия.</small>
+            </div>
+          </fieldset>
+          <fieldset>
+            <legend data-i18n="form_section_you">О вас</legend>
+            <label><span><span data-i18n="review_name">Имя (будет на сайте)</span> *</span><input name="name" required maxlength="80" autocomplete="given-name" /></label>
+            <label><span data-i18n="review_contact">Телефон или email (не публикуется)</span><input name="contact" maxlength="200" autocomplete="on" /></label>
+            <label class="check span-2"><input type="checkbox" name="consent" required /><span data-i18n="review_consent">Согласен(на), что имя, страна и отзыв будут опубликованы на сайте</span></label>
+          </fieldset>
+          <div class="form-trap" aria-hidden="true"><label>Website<input name="website" tabindex="-1" autocomplete="off" /></label></div>
+          <p class="form-note" data-i18n="review_moderation">Отзыв появится на сайте после проверки. Мы публикуем и положительные, и критические отзывы, удаляем только спам и оскорбления.</p>
+          <button class="button" type="submit" data-i18n="review_submit">Отправить отзыв</button>
+          <p id="review-result" role="status" aria-live="polite"></p>
+        </form>
+        <div class="contact-info"><h2 data-i18n="review_side_title">Спасибо, что выбрали THE ROAD</h2><p data-i18n="review_side_text">Отзывы читают все, кто планирует поездку в Мангыстау. Честный рассказ о вашем опыте — лучшая помощь им и нам.</p><p><a href="index.html#reviews" data-i18n="review_read_all">Читать отзывы →</a></p></div>
+      </div></section>
+    </main>
+
+    <footer>
+      <div class="container footer-grid">
+        <div><a class="brand footer-brand" href="index.html"><svg class="brand-mark" viewBox="0 0 28 30" aria-hidden="true"><path d="M4.5 29V13.5a9.5 9.5 0 0 1 19 0V29" fill="none" stroke="currentColor" stroke-width="3.6"/><path d="M14 14.5 20 29H8z" fill="currentColor"/></svg><span>THE ROAD</span></a><p data-i18n="footer_text">Местные маршруты. Местные истории. Настоящее приключение в Мангыстау.</p></div>
+        <div><h3 data-i18n="links_tours">Туры</h3><a href="tours.html" data-i18n="group_tour">Групповые туры</a><a href="tours.html#private" data-i18n="private_tour">Индивидуальные туры</a><a href="tours.html#photo" data-i18n="photo_tours">Фотоэкспедиции</a><a href="rentals.html" data-i18n="adventures_nav">Приключения и аренда</a><a href="attractions.html" data-i18n="nav_attractions">Достопримечательности</a></div>
+        <div><h3 data-i18n="call_us">Телефон / WhatsApp</h3><a href="tel:+77009444012">+7 700 944 4012</a><a href="mailto:theroad.kz@gmail.com">theroad.kz@gmail.com</a><a href="https://www.instagram.com/theroad.kz/" target="_blank" rel="noopener">Instagram @theroad.kz</a><a href="https://wa.me/77009444012" target="_blank" rel="noopener">WhatsApp</a><a href="https://t.me/+77009444012" target="_blank" rel="noopener">Telegram</a></div>
+        <div><h3 data-i18n="location">Локация</h3><p data-i18n="city_country">Актау, Мангыстау, Казахстан</p></div>
+      </div>
+      <a class="whatsapp-float" href="https://wa.me/77009444012" target="_blank" rel="noopener" aria-label="Написать в WhatsApp" data-i18n-aria-label="whatsapp_label"><svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20l1.3-4A8.5 8.5 0 1 1 8 18.7Z"/><path d="M9 8c-.5 3 3 7 7 7l.5-1.8-2.3-1-1 1c-1.5-.6-2.5-1.7-3-3l1-1-1-2.2Z"/></svg></a>
+    </footer>
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js" integrity="sha384-0w2KAL2YHP6wKOkUDzkCDGgVvfmHnj02DHeQ6XcHOgTfFsGyonKOpShMH1x6nk9o" crossorigin="anonymous"></script>
+    <script src="./supabase-config.js?v=2026-12-31d"></script>
+    <script src="./translations.js?v=2026-12-31d"></script>
+    <script src="./script.js?v=2026-12-31d"></script>
+    <script src="./tours-data.js?v=2026-12-31d"></script>
+    <script src="./tours-i18n.js?v=2026-12-31d"></script>
+    <script src="./tours-live.js?v=2026-12-31d"></script>
+    <script src="./reviews.js?v=2026-12-31d" defer></script>
+    <script src="./motion.js?v=2026-12-31d" defer></script>
+  </body>
+</html>

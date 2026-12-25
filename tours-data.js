@@ -25,7 +25,7 @@ window.TOURS_FALLBACK = [
     "Утренний обзор — местные достопримечательности — возвращение в Актау."
    ]
   ],
-  "image": "images/bozhira-tent.jpg",
+  "image": "images/card-bozhira.jpg",
   "active": true
  },
  {
@@ -56,7 +56,7 @@ window.TOURS_FALLBACK = [
     "Бокты — пустынные пейзажи — Актау."
    ]
   ],
-  "image": "images/jeep-canyon.jpg",
+  "image": "images/card-hill.jpg",
   "active": true
  },
  {
@@ -91,7 +91,7 @@ window.TOURS_FALLBACK = [
     "Бокты — Триумф пустыни — Актау."
    ]
   ],
-  "image": "images/jeep-viewpoint.jpg",
+  "image": "images/card-camel.jpg",
   "active": true
  },
  {
@@ -234,7 +234,7 @@ window.TOURS_FALLBACK = [
   "price": "$85",
   "description": "Ландшафты Бозжира с индивидуальной организацией и гибким маршрутом.",
   "itinerary": [],
-  "image": "images/bozhira-rocks.jpg",
+  "image": "images/card-camel.jpg",
   "active": true
  },
  {
@@ -248,7 +248,7 @@ window.TOURS_FALLBACK = [
   "price": "$185",
   "description": "Бозжира и Тузбайр: индивидуальный маршрут с ночёвкой под звёздами.",
   "itinerary": [],
-  "image": "images/jeep-canyon.jpg",
+  "image": "images/card-hill.jpg",
   "active": true
  },
  {
@@ -275,7 +275,7 @@ window.TOURS_FALLBACK = [
     "Утренний обзор — местные достопримечательности — возвращение в Актау."
    ]
   ],
-  "image": "images/bozhira-tent.jpg",
+  "image": "images/card-bozhira.jpg",
   "active": true
  },
  {

@@ -20,6 +20,9 @@ create table if not exists public.tours (
   updated_at timestamptz not null default now()
 );
 
+-- Цена тарифа «Премиум» (для баз, созданных раньше, см. также supabase-premium.sql).
+alter table public.tours add column if not exists price_premium text not null default '' check (char_length(price_premium) <= 40);
+
 alter table public.tours enable row level security;
 
 create or replace function private.touch_updated_at()

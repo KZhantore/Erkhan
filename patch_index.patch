@@ -1,9 +1,0 @@
-*** Begin Patch
-*** Update File: index.html
-@@ -52 +52 @@
--            <button type="button" class="lang" data-lang="zh">中文</button>
-@@ -379 +379 @@
--    <script src="./script.js"></script>
-+    <script src="./translations.js"></script>
-+    <script src="./script.js"></script>
-*** End Patch

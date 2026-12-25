@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="theme-color" content="#011e22" />
     <meta name="description" content="Короткие ответы перед поездкой." />
-    <title>Вопросы и ответы — THE ROAD</title>
+    <title data-i18n="title_faq">Вопросы и ответы — THE ROAD</title>
     <link rel="icon" href="./favicon.svg" type="image/svg+xml" />
     <link rel="canonical" href="https://kzhantore.github.io/Erkhan/faq.html" />
     <meta property="og:type" content="website" />
@@ -17,56 +17,55 @@
     <meta name="twitter:card" content="summary_large_image" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Montserrat:wght@700;800&display=swap" rel="stylesheet" />
-    <link rel="stylesheet" href="./styles.css" />
-    <link rel="stylesheet" href="./motion.css" />
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="./styles.css?v=2026-12-31d" />
+    <link rel="stylesheet" href="./motion.css?v=2026-12-31d" />
+    <link rel="stylesheet" href="./redesign.css?v=2026-12-31d" />
   </head>
-  <body>
-    <div class="topbar">
-      <div class="container topbar-inner">
-        <span data-i18n="topbar_text">Местный туроператор по Казахстану</span>
-        <div><a href="tel:+77009444012">+7 700 944 4012</a><a href="mailto:theroad.kz@gmail.com">theroad.kz@gmail.com</a><a href="https://www.instagram.com/theroad.kz/" target="_blank" rel="noopener">Instagram</a><a href="contact.html">Контакты</a></div>
-      </div>
-    </div>
+  <body class="home inner">
     <header class="header" id="top">
       <div class="container nav">
-        <a class="brand" href="index.html" aria-label="THE ROAD home">
+        <a class="brand" href="index.html" aria-label="THE ROAD — на главную" data-i18n-aria-label="home_label">
           <svg class="brand-mark" viewBox="0 0 28 30" aria-hidden="true"><path d="M4.5 29V13.5a9.5 9.5 0 0 1 19 0V29" fill="none" stroke="currentColor" stroke-width="3.6"/><path d="M14 14.5 20 29H8z" fill="currentColor"/></svg><span>THE ROAD</span>
         </a>
-        <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="nav-links" aria-label="Open menu">
+        <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="nav-links" aria-label="Открыть меню">
           <span></span><span></span><span></span>
         </button>
-        <nav class="nav-links" id="nav-links" aria-label="Main navigation">
+        <nav class="nav-links" id="nav-links" aria-label="Основное меню" data-i18n-aria-label="nav_label">
+          <a href="about.html" data-i18n="nav_company">О компании</a>
           <a href="tours.html" data-i18n="nav_tours">Туры</a>
-          <a href="rentals.html" data-i18n="adventures_nav">Приключения и аренда</a>
+          <a href="rentals.html" data-i18n="nav_rent">Аренда</a>
           <a href="attractions.html" data-i18n="nav_attractions">Достопримечательности</a>
-          <a href="about.html" data-i18n="nav_about">О нас</a>
-          <a href="faq.html" data-i18n="nav_faq" aria-current="page">Вопросы</a>
+          <a href="faq.html" aria-current="page" data-i18n="nav_faq">Вопросы</a>
           <a href="contact.html" data-i18n="nav_contact">Контакты</a>
         </nav>
         <div class="nav-actions">
-          <div class="language-switcher" aria-label="Language">
-            <button type="button" class="lang active" data-lang="ru">RU</button>
-            <button type="button" class="lang" data-lang="kk">KK</button>
-            <button type="button" class="lang" data-lang="en">EN</button>
-            <button type="button" class="lang" data-lang="zh">ZH</button>
-            
+          <div class="language-switcher">
+            <svg class="lang-globe" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3Z"/></svg>
+            <select class="lang-select" aria-label="Язык" data-i18n-aria-label="lang_label">
+              <option value="ru" lang="ru">Русский</option>
+              <option value="kk" lang="kk">Қазақша</option>
+              <option value="en" lang="en">English</option>
+              <option value="tr" lang="tr">Türkçe</option>
+              <option value="de" lang="de">Deutsch</option>
+              <option value="ko" lang="ko">한국어</option>
+              <option value="zh" lang="zh-Hans">中文</option>
+            </select>
           </div>
-          <a class="button button-small" href="index.html#booking" data-i18n="book_tour">Book a Tour</a>
         </div>
       </div>
     </header>
 
-    <main>
-      <section class="page-hero"><div class="container"><p class="crumbs"><a href="index.html">THE ROAD</a> / <span data-i18n="nav_faq">Вопросы и ответы</span></p><h1 data-i18n="nav_faq">Вопросы и ответы</h1><p data-i18n="page_faq">Короткие ответы перед поездкой.</p></div></section>
+    <main id="main">
+      <section class="page-hero"><div class="container"><p class="crumbs"><a href="index.html">THE ROAD</a> / <span data-i18n="page_faq_title">Вопросы и ответы</span></p><h1 data-i18n="page_faq_title">Вопросы и ответы</h1><p data-i18n="page_faq">Короткие ответы перед поездкой.</p></div></section>
       <section class="section faq-section" id="faq">
         <div class="container faq-layout">
-          <div><p class="eyebrow" data-i18n="faq">FREQUENTLY ASKED QUESTIONS</p><h2 data-i18n="faq_title">Quick Answers</h2></div>
+          <div><p class="eyebrow" data-i18n="faq">ЧАСТЫЕ ВОПРОСЫ</p><h2 data-i18n="faq_title">Короткие ответы</h2></div>
           <div class="faq-list">
-            <details open><summary data-i18n="faq1_q">When is the best time to visit Mangystau?</summary><p data-i18n="faq1_a">The best season is from April to October, with spring and autumn offering mild weather.</p></details>
-            <details><summary data-i18n="faq2_q">What is included in the tour package?</summary><p data-i18n="faq2_a">Depending on the tour: transport, guide, accommodation, meals and entrance fees are included.</p></details>
-            <details><summary data-i18n="faq3_q">Do I need special equipment?</summary><p data-i18n="faq3_a">Comfortable shoes, sun protection and a small backpack are enough for most tours.</p></details>
-            <details><summary data-i18n="faq4_q">Can you arrange private tours?</summary><p data-i18n="faq4_a">Yes. Tell us your dates, group size and interests, and we will prepare a custom itinerary.</p></details>
+            <details open><summary data-i18n="faq1_q">Когда лучше ехать в Мангыстау?</summary><p data-i18n="faq1_a">Лучший сезон — с апреля по октябрь. Весна и осень особенно комфортны.</p></details>
+            <details><summary data-i18n="faq2_q">Что входит в стоимость тура?</summary><p data-i18n="faq2_a">В зависимости от тура: транспорт, гид, проживание, питание и входные билеты.</p></details>
+            <details><summary data-i18n="faq3_q">Нужна ли специальная экипировка?</summary><p data-i18n="faq3_a">Для большинства туров достаточно удобной обуви, защиты от солнца и лёгкого рюкзака.</p></details>
+            <details><summary data-i18n="faq4_q">Можно заказать индивидуальный тур?</summary><p data-i18n="faq4_a">Да. Сообщите даты, размер группы и интересы — мы составим маршрут.</p></details>
             <details><summary data-i18n="faq_pack">Что взять с собой?</summary><p data-i18n="faq_pack_a">Закрытую обувь, головной убор, солнцезащитные очки и крем, тёплую одежду на вечер и воду на дорогу.</p></details>
             <details><summary data-i18n="faq_sleep">Где мы ночуем?</summary><p data-i18n="faq_sleep_a">Зависит от маршрута: палатки, юрты или гостевые дома. Подробности указаны в описании каждого тура.</p></details>
             <details><summary data-i18n="faq_signal">Есть ли связь в дороге?</summary><p data-i18n="faq_signal_a">В посёлках связь есть, но на плато и в каньонах она может пропадать. Гид заранее предупредит о таких участках.</p></details>
@@ -77,15 +76,15 @@
 
     <footer>
       <div class="container footer-grid">
-        <div><a class="brand footer-brand" href="index.html"><svg class="brand-mark" viewBox="0 0 28 30" aria-hidden="true"><path d="M4.5 29V13.5a9.5 9.5 0 0 1 19 0V29" fill="none" stroke="currentColor" stroke-width="3.6"/><path d="M14 14.5 20 29H8z" fill="currentColor"/></svg><span>THE ROAD</span></a><p data-i18n="footer_text">Local routes. Local stories. Real adventure in Mangystau.</p></div>
-        <div><h3 data-i18n="links_tours">Туры</h3><a href="tours.html" data-i18n="group_tour">Групповые туры</a><a href="tours.html#private" data-i18n="private_tour">Индивидуальные туры</a><a href="tours.html#photo" data-i18n="photo_tours">Фотоэкспедиции</a><a href="rentals.html" data-i18n="adventures_nav">Приключения и аренда</a></div>
-        <div><h3 data-i18n="call_us">Call / WhatsApp</h3><a href="tel:+77009444012">+7 700 944 4012</a><a href="mailto:theroad.kz@gmail.com">theroad.kz@gmail.com</a><a href="https://www.instagram.com/theroad.kz/" target="_blank" rel="noopener">Instagram @theroad.kz</a></div>
-                <div><h3 data-i18n="location">Location</h3><p>Aktau, Mangystau, Kazakhstan</p></div>
+        <div><a class="brand footer-brand" href="index.html"><svg class="brand-mark" viewBox="0 0 28 30" aria-hidden="true"><path d="M4.5 29V13.5a9.5 9.5 0 0 1 19 0V29" fill="none" stroke="currentColor" stroke-width="3.6"/><path d="M14 14.5 20 29H8z" fill="currentColor"/></svg><span>THE ROAD</span></a><p data-i18n="footer_text">Местные маршруты. Местные истории. Настоящее приключение в Мангыстау.</p></div>
+        <div><h3 data-i18n="links_tours">Туры</h3><a href="tours.html" data-i18n="group_tour">Групповые туры</a><a href="tours.html#private" data-i18n="private_tour">Индивидуальные туры</a><a href="tours.html#photo" data-i18n="photo_tours">Фотоэкспедиции</a><a href="rentals.html" data-i18n="adventures_nav">Приключения и аренда</a><a href="attractions.html" data-i18n="nav_attractions">Достопримечательности</a></div>
+        <div><h3 data-i18n="call_us">Телефон / WhatsApp</h3><a href="tel:+77009444012">+7 700 944 4012</a><a href="mailto:theroad.kz@gmail.com">theroad.kz@gmail.com</a><a href="https://www.instagram.com/theroad.kz/" target="_blank" rel="noopener">Instagram @theroad.kz</a><a href="https://wa.me/77009444012" target="_blank" rel="noopener">WhatsApp</a><a href="https://t.me/+77009444012" target="_blank" rel="noopener">Telegram</a></div>
+        <div><h3 data-i18n="location">Локация</h3><p data-i18n="city_country">Актау, Мангыстау, Казахстан</p></div>
       </div>
-      <a class="whatsapp-float" href="contact.html" aria-label="Контакты">☏</a>
+      <a class="whatsapp-float" href="https://wa.me/77009444012" target="_blank" rel="noopener" aria-label="Написать в WhatsApp" data-i18n-aria-label="whatsapp_label"><svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20l1.3-4A8.5 8.5 0 1 1 8 18.7Z"/><path d="M9 8c-.5 3 3 7 7 7l.5-1.8-2.3-1-1 1c-1.5-.6-2.5-1.7-3-3l1-1-1-2.2Z"/></svg></a>
     </footer>
-    <script src="./translations.js"></script>
-    <script src="./script.js"></script>
-      <script src="./motion.js" defer></script>
+    <script src="./translations.js?v=2026-12-31d"></script>
+    <script src="./script.js?v=2026-12-31d"></script>
+    <script src="./motion.js?v=2026-12-31d" defer></script>
   </body>
 </html>

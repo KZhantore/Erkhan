@@ -4,9 +4,9 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="theme-color" content="#011e22" />
-    <title>Тур по Мангыстау — THE ROAD</title>
+    <title data-i18n="title_tour">Тур по Мангыстау — THE ROAD</title>
     <link rel="icon" href="./favicon.svg" type="image/svg+xml" />
-    <link rel="canonical" href="https://kzhantore.github.io/Erkhan/tour-detail.html" />
+    <meta name="description" content="Программа джип-тура по Мангыстау: маршрут по дням, цена и что входит в стоимость." />
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="THE ROAD" />
     <meta property="og:title" content="Тур по Мангыстау — THE ROAD" />
@@ -16,91 +16,115 @@
     <meta name="twitter:card" content="summary_large_image" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Montserrat:wght@700;800&display=swap" rel="stylesheet" />
-    <link rel="stylesheet" href="./styles.css" />
-    <link rel="stylesheet" href="./motion.css" />
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="./styles.css?v=2026-12-31d" />
+    <link rel="stylesheet" href="./motion.css?v=2026-12-31d" />
+    <link rel="stylesheet" href="./redesign.css?v=2026-12-31d" />
   </head>
-  <body>
-    <div class="topbar">
-      <div class="container topbar-inner">
-        <span data-i18n="topbar_text">Местный туроператор по Казахстану</span>
-        <div><a href="tel:+77009444012">+7 700 944 4012</a><a href="mailto:theroad.kz@gmail.com">theroad.kz@gmail.com</a><a href="https://www.instagram.com/theroad.kz/" target="_blank" rel="noopener">Instagram</a><a href="contact.html">Контакты</a></div>
-      </div>
-    </div>
+  <body class="home inner">
     <header class="header" id="top">
       <div class="container nav">
-        <a class="brand" href="index.html" aria-label="THE ROAD home">
+        <a class="brand" href="index.html" aria-label="THE ROAD — на главную" data-i18n-aria-label="home_label">
           <svg class="brand-mark" viewBox="0 0 28 30" aria-hidden="true"><path d="M4.5 29V13.5a9.5 9.5 0 0 1 19 0V29" fill="none" stroke="currentColor" stroke-width="3.6"/><path d="M14 14.5 20 29H8z" fill="currentColor"/></svg><span>THE ROAD</span>
         </a>
-        <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="nav-links" aria-label="Open menu"><span></span><span></span><span></span></button>
-        <nav class="nav-links" id="nav-links" aria-label="Main navigation">
+        <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="nav-links" aria-label="Открыть меню">
+          <span></span><span></span><span></span>
+        </button>
+        <nav class="nav-links" id="nav-links" aria-label="Основное меню" data-i18n-aria-label="nav_label">
+          <a href="about.html" data-i18n="nav_company">О компании</a>
           <a href="tours.html" aria-current="page" data-i18n="nav_tours">Туры</a>
-          <a href="rentals.html" data-i18n="adventures_nav">Приключения и аренда</a>
+          <a href="rentals.html" data-i18n="nav_rent">Аренда</a>
           <a href="attractions.html" data-i18n="nav_attractions">Достопримечательности</a>
-          <a href="about.html" data-i18n="nav_about">О нас</a>
           <a href="faq.html" data-i18n="nav_faq">Вопросы</a>
           <a href="contact.html" data-i18n="nav_contact">Контакты</a>
         </nav>
         <div class="nav-actions">
-          <div class="language-switcher" aria-label="Language">
-            <button type="button" class="lang active" data-lang="ru">RU</button>
-            <button type="button" class="lang" data-lang="kk">KK</button>
-            <button type="button" class="lang" data-lang="en">EN</button>
-            <button type="button" class="lang" data-lang="zh">ZH</button>
-            
+          <div class="language-switcher">
+            <svg class="lang-globe" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3Z"/></svg>
+            <select class="lang-select" aria-label="Язык" data-i18n-aria-label="lang_label">
+              <option value="ru" lang="ru">Русский</option>
+              <option value="kk" lang="kk">Қазақша</option>
+              <option value="en" lang="en">English</option>
+              <option value="tr" lang="tr">Türkçe</option>
+              <option value="de" lang="de">Deutsch</option>
+              <option value="ko" lang="ko">한국어</option>
+              <option value="zh" lang="zh-Hans">中文</option>
+            </select>
           </div>
-          <a class="button button-small" href="contact.html" data-i18n="book_tour">Забронировать</a>
         </div>
       </div>
     </header>
 
-    <main>
+    <main id="main">
+      <div id="detail-page" data-state="loading">
       <section class="detail-hero" id="detail-hero">
         <div class="container detail-hero-inner">
-          <p class="crumbs"><a href="index.html">THE ROAD</a> / <a href="tours.html" data-i18n="tours_breadcrumb">Туры</a> / <span id="detail-breadcrumb">Маршрут</span></p>
-          <h1 id="detail-title">Маршрут по Мангыстау</h1>
-          <p class="detail-summary"><span id="detail-days">3 дня</span><span id="detail-format">Небольшая группа</span><span data-i18n="guide_english">Англоговорящий гид</span></p>
+          <p class="crumbs"><a href="index.html">THE ROAD</a> / <a href="tours.html" data-i18n="tours_breadcrumb">Туры</a> / <span id="detail-breadcrumb"></span></p>
+          <h1 id="detail-title">Загружаем программу тура…</h1>
+          <p class="detail-summary detail-only"><span id="detail-days"></span><span id="detail-format"></span><span data-i18n="guide_english">Англоговорящий гид</span></p>
         </div>
       </section>
-      <section class="section">
+      <section class="section detail-missing">
+        <div class="container">
+          <p id="detail-missing-text"></p>
+          <a class="button" href="tours.html" data-i18n="back_to_tours">Все туры →</a>
+        </div>
+      </section>
+      <section class="section detail-only">
         <div class="container detail-layout">
           <article>
             <p class="eyebrow" data-i18n="detail_program">ПОДРОБНАЯ ПРОГРАММА</p>
-            <h2 id="detail-subtitle">Описание маршрута</h2>
+            <h2 id="detail-subtitle"></h2>
             <p id="detail-description"></p>
-            <h3 data-i18n="detail_itinerary">Маршрут по дням</h3>
+            <h3 id="detail-itinerary-title" data-i18n="detail_itinerary">Маршрут по дням</h3>
             <ol class="itinerary" id="detail-itinerary"></ol>
           </article>
           <aside class="detail-booking">
-            <p class="eyebrow" data-i18n="detail_price_person">ЦЕНА ЗА ЧЕЛОВЕКА</p>
-            <div class="detail-price"><strong id="detail-price">$549</strong><span id="detail-price-note" data-i18n="detail_price_note">за человека</span></div>
-            <ul class="includes">
-              <li data-i18n="detail_airport">Трансфер из/в аэропорт Актау</li>
-              <li data-i18n="detail_transport">Внедорожный транспорт и топливо</li>
-              <li data-i18n="detail_meals">Питание по программе</li>
-              <li data-i18n="detail_stay">Размещение и входные билеты</li>
-              <li data-i18n="detail_guide">Услуги опытного гида</li>
-            </ul>
-            <a class="button" href="contact.html" data-i18n="detail_request">Запросить тур →</a>
+            <p class="eyebrow" data-i18n="tier_choose">ВЫБЕРИТЕ ПАКЕТ</p>
+            <div class="tier-box">
+              <div class="tier-head"><h3 data-i18n="tier_basic">Базовый</h3><div class="detail-price"><strong id="detail-price"></strong><span class="detail-price-note" data-i18n="detail_price_note">за человека</span></div></div>
+              <p class="tier-text" data-i18n="tier_basic_text">Всё, что указано в программе тура:</p>
+              <ul class="includes">
+                <li data-i18n="detail_airport">Трансфер из/в аэропорт Актау</li>
+                <li data-i18n="detail_transport">Внедорожный транспорт и топливо</li>
+                <li data-i18n="detail_meals">Питание по программе</li>
+                <li data-i18n="detail_stay">Размещение и входные билеты</li>
+                <li data-i18n="detail_guide">Услуги опытного гида</li>
+              </ul>
+              <a class="button button-outline" id="detail-request" href="contact.html" data-i18n="tier_request_basic">Запросить «Базовый» →</a>
+            </div>
+            <div class="tier-box tier-premium">
+              <div class="tier-head"><h3 data-i18n="tier_premium">Премиум</h3><div class="detail-price"><strong id="detail-price-premium"></strong><span class="detail-price-note" data-i18n="detail_price_note">за человека</span></div></div>
+              <p class="tier-text" data-i18n="tier_premium_text">Всё из пакета «Базовый», а также:</p>
+              <ul class="includes">
+                <li data-i18n="tier_premium_jeep">Отдельный джип только для вашей компании</li>
+                <li data-i18n="tier_premium_camp">Лагерь и палатки ставит наша команда</li>
+                <li data-i18n="tier_premium_menu">Расширенное меню: фрукты, снеки и напитки в дороге</li>
+              </ul>
+              <a class="button" id="detail-request-premium" href="contact.html" data-i18n="tier_request_premium">Запросить «Премиум» →</a>
+            </div>
+            <p class="tier-note" data-i18n="tier_note">Цена за человека. Итоговая стоимость зависит от размера группы и выбранного пакета.</p>
           </aside>
         </div>
       </section>
+      </div>
     </main>
 
     <footer>
       <div class="container footer-grid">
-        <div><a class="brand footer-brand" href="index.html"><svg class="brand-mark" viewBox="0 0 28 30" aria-hidden="true"><path d="M4.5 29V13.5a9.5 9.5 0 0 1 19 0V29" fill="none" stroke="currentColor" stroke-width="3.6"/><path d="M14 14.5 20 29H8z" fill="currentColor"/></svg><span>THE ROAD</span></a><p>Местные маршруты. Местные истории. Настоящее приключение в Мангыстау.</p></div>
-        <div><h3>Туры</h3><a href="tours.html">Групповые туры</a><a href="tours.html#private">Индивидуальные туры</a><a href="tours.html#photo">Фотоэкспедиции</a></div>
-        <div><h3>Телефон / WhatsApp</h3><a href="tel:+77009444012">+7 700 944 4012</a><a href="mailto:theroad.kz@gmail.com">theroad.kz@gmail.com</a><a href="https://www.instagram.com/theroad.kz/" target="_blank" rel="noopener">Instagram @theroad.kz</a></div>
-        <div><h3>Локация</h3><p>Актау, Мангыстау, Казахстан</p></div>
+        <div><a class="brand footer-brand" href="index.html"><svg class="brand-mark" viewBox="0 0 28 30" aria-hidden="true"><path d="M4.5 29V13.5a9.5 9.5 0 0 1 19 0V29" fill="none" stroke="currentColor" stroke-width="3.6"/><path d="M14 14.5 20 29H8z" fill="currentColor"/></svg><span>THE ROAD</span></a><p data-i18n="footer_text">Местные маршруты. Местные истории. Настоящее приключение в Мангыстау.</p></div>
+        <div><h3 data-i18n="links_tours">Туры</h3><a href="tours.html" data-i18n="group_tour">Групповые туры</a><a href="tours.html#private" data-i18n="private_tour">Индивидуальные туры</a><a href="tours.html#photo" data-i18n="photo_tours">Фотоэкспедиции</a><a href="rentals.html" data-i18n="adventures_nav">Приключения и аренда</a><a href="attractions.html" data-i18n="nav_attractions">Достопримечательности</a></div>
+        <div><h3 data-i18n="call_us">Телефон / WhatsApp</h3><a href="tel:+77009444012">+7 700 944 4012</a><a href="mailto:theroad.kz@gmail.com">theroad.kz@gmail.com</a><a href="https://www.instagram.com/theroad.kz/" target="_blank" rel="noopener">Instagram @theroad.kz</a><a href="https://wa.me/77009444012" target="_blank" rel="noopener">WhatsApp</a><a href="https://t.me/+77009444012" target="_blank" rel="noopener">Telegram</a></div>
+        <div><h3 data-i18n="location">Локация</h3><p data-i18n="city_country">Актау, Мангыстау, Казахстан</p></div>
       </div>
-      <a class="whatsapp-float" href="contact.html" aria-label="Контакты">☏</a>
+      <a class="whatsapp-float" href="https://wa.me/77009444012" target="_blank" rel="noopener" aria-label="Написать в WhatsApp" data-i18n-aria-label="whatsapp_label"><svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20l1.3-4A8.5 8.5 0 1 1 8 18.7Z"/><path d="M9 8c-.5 3 3 7 7 7l.5-1.8-2.3-1-1 1c-1.5-.6-2.5-1.7-3-3l1-1-1-2.2Z"/></svg></a>
     </footer>
-    <script src="./translations.js"></script>
-    <script src="./script.js"></script>
-    <script src="./supabase-config.js"></script>
-    <script src="./tours-data.js"></script>
-    <script src="./tours-live.js"></script>
-      <script src="./motion.js" defer></script>
+    <script src="./translations.js?v=2026-12-31d"></script>
+    <script src="./script.js?v=2026-12-31d"></script>
+    <script src="./supabase-config.js?v=2026-12-31d"></script>
+    <script src="./tours-data.js?v=2026-12-31d"></script>
+    <script src="./tours-i18n.js?v=2026-12-31d"></script>
+    <script src="./tours-live.js?v=2026-12-31d"></script>
+    <script src="./motion.js?v=2026-12-31d" defer></script>
   </body>
 </html>
